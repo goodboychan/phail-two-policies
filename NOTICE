@@ -1,0 +1,21 @@
+Team Chans: entry to the Nebius x Positronic Physical AI Competition (2026)
+
+The files in this repository are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository holds serving code, build files and tools only. It contains no model weights. The image it builds,
+and the submitted image on Docker Hub (kcsgoodboy/molmobot-droid, tag v37g,
+sha256:4ae79cf966dad42057161e752d962cea95d6c94abca24d50c4b9343c3b05f5af), combine the following third-party work,
+each under its own terms. The Docker Hub image contains the weights listed below; the repository does not.
+
+- MolmoBot (code and the MolmoBot-DROID and MolmoBot-Img-DROID checkpoints), Allen Institute for AI, Apache-2.0.
+  https://github.com/allenai/MolmoBot
+- Qwen3-4B-Instruct-2507 tokenizer files, Alibaba Cloud, Apache-2.0.
+- openpi (code), Physical Intelligence, Apache-2.0. https://github.com/Physical-Intelligence/openpi
+  serving/pi05_batched.py is a variant of openpi's scripts/serve_policy.py and websocket policy server.
+- pi0.5 DROID joint-position checkpoints (pi05_droid_jointpos and the PolaRiS co-trained checkpoint), fetched from the
+  public openpi-assets buckets. pi0.5 builds on PaliGemma; check the terms of those weights before you redistribute
+  them or a mix of them. The mixed checkpoint in the Docker Hub image is our modification of them: a weighted average,
+  0.75 of the PolaRiS checkpoint and 0.25 of pi05_droid_jointpos (tools/soup.py).
+- PolaRiS (code), MIT. https://github.com/arhanjain/polaris
+- positronic (the wire and model_server packages, and the pi0.5 policy image), Positronic Robotics, Apache-2.0.
+  https://github.com/Positronic-Robotics/positronic
