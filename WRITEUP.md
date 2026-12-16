@@ -98,7 +98,7 @@ Three ways of playing chunks were tried on the platform.
 |---|---|---|
 | Wait | Play 8 steps, stop, call the model, repeat | 0.416 |
 | Continuous | Ask for the next chunk 8 steps early and keep moving | 0.391. Open rose from 1 to 13 of 30 and close from 12 to 23 of 30, but pick-and-place fell from 51 to 26 of 112 |
-| Hybrid | Continuous for open and close tasks. For the rest, a chunk planned from a still robot, then a hold that the server answers without the model | 0.594 to 0.719, depending on the refinements below |
+| Hybrid | Continuous for open and close tasks. For the rest, a chunk planned from a still robot, then a hold that the server answers without the model | 0.572 to 0.719, depending on the refinements below |
 
 Pick-and-place needs a fresh view of the object from a robot that is not moving. Opening and closing furniture is the
 opposite: stopping breaks the motion. The first word of the task text selects the mode.
