@@ -228,14 +228,14 @@ parameters is a valid model. `tools/soup.py` computes `(1 - alpha) PolaRiS + alp
 | 0.5 | Stopped after 22 tasks: 45 of 132, where alpha 0.25 had 55 and alpha 0 had 43 |
 | 1 (stock) | 42 of 240 |
 
-The gain is gone at 0.5. From 0.125 to 0.35 the differences are inside the spread of the four runs at 0.25, so we
-kept 0.25.
+The gain is gone at 0.5. At 0.125 and 0.35 one run each gave 70 and 72, below all four runs at 0.25, so we kept
+0.25.
 
 We also mixed one part of the model at a time, at alpha 0.25 with the rest left at PolaRiS. The language model alone
 solved 65 and 70 of 240, the action expert alone 66, the vision encoder alone 60. The language model gives about 40%
 of the full mix's gain over PolaRiS, repeatably; no single part comes close to the full mix.
 
-On the board the mix carried over to the standard RoboLab tasks. That part scored 0.565 to 0.660 over seven runs with
+On the board the mix carried over to the standard RoboLab tasks. That part scored 0.565 to 0.660 over ten runs with
 the mix, leaving out the image with the shorter prompt, and 0.515, 0.448 and 0.454 with PolaRiS alone. The lab-scene
 part did not move with the weights: 34 and 29 of 55 in v36e's two runs, 28, 30 and 29 with PolaRiS alone.
 
