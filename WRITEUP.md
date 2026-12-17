@@ -574,8 +574,8 @@ files.
 
 ### 8.2 Compute and cost
 
-Almost every run in this write-up ran on one local RTX A5000 with 24 GB. We rented cloud GPUs six times, paid from the
-$100 of Nebius credit that the first 50 teams with a scored submission received:
+Almost every run in this write-up ran on one local RTX A5000 with 24 GB. We rented cloud GPUs six times, paid from
+Nebius credit we already had on our own account:
 
 | Date | What | Machine | Hours | Cost |
 |---|---|---|---|---|
@@ -590,8 +590,8 @@ Together about $85; about $6 of the credit was left after 23 November. Costs are
 prices, not invoices. The real-arm runs and a few hosted simulator runs used Positronic platform credits, which the
 organisers handed out to teams.
 
-We had also hoped to use another $100 of Nebius credit, but it did not reach us within the competition period, which
-was a pity.
+The competition also offered $100 of Nebius credit to the first 50 teams with a scored submission, but it did not
+reach us within the competition period, so we could not use it for more runs, which was a pity.
 
 ### 8.3 Our mistakes
 
