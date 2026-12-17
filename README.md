@@ -6,6 +6,7 @@ joint-position policy for RoboLab tasks, the lab-scene tasks of both simulators,
 
 `WRITEUP.md` explains what the image does, what each part was worth, what did not work, what it cost and where we
 went wrong. A shorter project page with figures: https://kcsgoodboy.github.io/projects/phail-two-policies/
+A three-minute video of the approach and the results: https://youtu.be/eXL1K3-mbcQ
 
 ## The submitted image
 
