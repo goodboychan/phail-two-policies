@@ -1,7 +1,21 @@
 # Two policies behind one port: team Chans in the Nebius x Positronic Physical AI Competition
 
-Published 16 December 2026. Entries closed on 13 December. The finale on the real Franka runs from 15 to 17
-December; we will add its result here once the organisers announce it.
+Published 16 December 2026, updated 20 December with the finale result (section 6.4). Entries closed on
+13 December.
+
+**In one minute**
+
+- One Docker image runs two public policies and picks one per episode from the first observation: MolmoBot for the
+  MolmoSpaces standard tasks, pi0.5 for RoboLab, the lab scenes and the real arm.
+- No model was trained for it. Its pi0.5 weights are a weighted average of two public checkpoints, 0.75 of the
+  PolaRiS checkpoint and 0.25 of the stock one (section 4.2).
+- On the board it scored 0.650 Combined, fourth of 69 at the close. That was the third of three draws of the final
+  image (0.642, 0.615 and 0.650). The organisers' final simulation run on unpublished tasks gave it 0.570, the
+  third-highest Total of the 14 finalists.
+- In the finale on the real Franka it solved 29 of 53 episodes and left in an earlier robot round. On the same
+  tasks, the other finalists' success rates predict 32.6 (section 6.4).
+- The final image is on Docker Hub by digest, and a rebuild from this repository matched it file for file
+  (section 9).
 
 ## 1. Summary
 
@@ -50,6 +64,22 @@ parts to a server fault (section 8.1); the organisers re-ran those parts, and th
 path is v36e's, unchanged. The pi0.5 baseline scores 0.392 on the final set. The scores of the first and the final set
 are not comparable: the final set adds the lab scenes and a stricter success check. Section 7 explains how the spread
 between repeats shaped most of our decisions.
+
+In the finale on the real Franka, the final image solved 29 of 53 episodes and left in an earlier robot round. The
+organisers' final simulation run on unpublished tasks gave it 0.570, the third-highest Total of the 14 finalists
+(section 6.4).
+
+How much each main claim rests on:
+
+| Claim | Evidence | Section |
+|---|---|---|
+| Neither public model was good at everything | one board or check run per model and simulator | 1 |
+| The 0.25 mix beats both parent checkpoints on RoboLab | 3 or 4 local runs of 240 episodes per checkpoint; the weight was chosen on the best mix run | 4.2 |
+| The lab-scene switches help | seven board runs of the new serving code against two of the old; about 1.4 standard deviations of one run, likely but not proven | 6.3 |
+| The connection fix removes the long-run fault | a 4.5-hour local soak of 5,829 sessions; no server fault in the four board runs since | 8.1 |
+| Fine-tuning on our own successes does not transfer | one full and one LoRA fine-tune, each tested on 40 tasks it had not seen | 5.3 |
+| The mix helps on the real arm | not tested: the finale ran the mix alone | 6.4 |
+| The finale result | 53 episodes in one finale | 6.4 |
 
 ## 2. The rules that shaped the design
 
@@ -463,6 +493,62 @@ The real-arm path is unchanged, so the rehearsal of section 6 still describes it
 start pose of the published lab scenes. If the unpublished tasks start their lab scenes elsewhere, those sessions get
 the v36e path. In v37g they also close their pi0.5 connection when they end (section 8.1).
 
+### 6.4 The finale
+
+From 15 to 17 December the organisers ran each finalist's final image on their Franka, in rounds. A run counted as
+a success when the robot finished the task within 2 minutes. Teams that left in an earlier round ran 12 to 76
+episodes; the six teams of the last rounds ran about 180 each. The organisers publish every episode with its three
+camera views: [our 53 episodes](https://app.positronic.ro/v/I8JQ_WVdVaUOMwkCXchWiA/). The
+[project page](https://kcsgoodboy.github.io/projects/phail-two-policies/) shows all 53 side by side at 6x speed.
+
+Our image solved 29 of 53 (55%, Wilson 95% interval 41 to 67%) and left in an earlier round. The operators labelled
+the other 24 as 14 failures, 7 out of time and 3 safety stops. The successes took 9 to 84 seconds, a median of 21;
+one took longer than a minute.
+
+Each of our 17 tasks also ran for other finalists in the same early rounds (their first 53 episodes), 12 to 60
+times. Their pooled success rate on each task gives what an average finalist would have scored on our 53 episodes:
+
+| Task | Ours | Expected from the other finalists | Their success rate |
+|---|---|---|---|
+| Remove the pen from the storage box and put it on the table | 1 of 4 | 3.2 | 79% of 48 |
+| Remove the pen from the cup and put it on the storage box | 1 of 4 | 2.3 | 58% of 48 |
+| Place the fork in the cup | 1 of 4 | 2.1 | 53% of 49 |
+| Remove the spoon from the drawer | 2 of 4 | 3.0 | 76% of 46 |
+| Put the bowl in the open drawer | 2 of 5 | 2.8 | 57% of 60 |
+| Pick up the marker from the book and put it in the box | 0 of 4 | 0.4 | 10% of 48 |
+| Put the orange cup inside the blue cup and then put the yellow cup inside the orange cup | 2 of 4 | 1.7 | 42% of 48 |
+| Pick up the spoon from the basket and put it on the table | 4 of 4 | 3.7 | 92% of 48 |
+| Put the marker in the bowl | 3 of 3 | 2.5 | 83% of 36 |
+| Put the spoon in the bowl | 3 of 4 | 2.4 | 60% of 48 |
+| Pick up the spoon and put it on the table | 4 of 4 | 3.2 | 79% of 48 |
+| Put the spoon in the basket | 4 of 4 | 2.8 | 71% of 48 |
+| Five tasks run once: flip over the plate, move the pen to the right, pick up the spoon from the bowl and put it in the cup, move the mug forward, put the fork in the bowl | 2 of 5 | 2.4 | 48% of 60 |
+| All 53 | 29 of 53 | 32.6 | |
+
+We had 3.6 fewer successes than expected, about 1.1 standard deviations if episodes are independent. The first
+four rows lost 5.7 against expectation, more than the whole gap; the spoon tasks won some of it back. Three of those
+four rows take an object out of a container, the kind of task we also missed in the simulated lab scenes
+(section 6.3).
+
+**Simulation did not predict the robot.** Across the 14 finalists, the Spearman correlation of the real-robot
+success rate with the organisers' final simulation run is -0.36 (permutation p 0.20), and with the board Total at
+the close -0.16 (p 0.58). Our image had the third-highest final simulation Total (0.570) and the tenth success rate
+on the robot. Fourteen teams with different methods cannot show why, but part of our own case is simple: on the real
+arm our image runs pi0.5 alone. MolmoBot, which serves the MolmoSpaces standard tasks, and the lab-scene switches of
+section 6.3 do not run there by design. The finale's server log, which we will ask the organisers for, would confirm
+the route, camera and step-cap decisions of every session.
+
+**The rehearsal.** The rehearsal of section 6 solved 7 of 10 with v36e, whose real-arm path the final image keeps,
+on the ten tasks of the November check with a 90-second limit. 7 of 10 and 29 of 53 are compatible (Fisher's exact
+test, p 0.49): at a true rate of 55%, 7 or more of 10 happens about one time in four.
+
+**What the finale cannot tell.** It ran one configuration, so it cannot say whether the weight mix, chosen on
+RoboLab (section 4.2), helped or hurt on the real arm. We have planned a test that can: the three pi0.5 checkpoints
+of section 4.2 (stock, PolaRiS and the mix) on the organisers' Franka, 10 episodes each on three tasks, every block
+of three running each checkpoint once in an order the platform draws. We will pre-register it before the first
+episode, and it runs when platform credits for it are available. Its limit is 90 seconds per episode; our longest
+finale success took 84.
+
 ## 7. Measuring small effects
 
 Most of our changes are worth one to three percent. The measurements are noisier than that, and it took us too long
@@ -608,6 +694,21 @@ reach us within the competition period, so we could not use it for more runs, wh
 - **The connection leak** of section 8.1, in every image since November. A failed board run found it, not a test.
 - **The lab scenes' fixed start pose** (section 6.3) was in our recordings for two weeks before we read it.
 
+### 8.4 What we would tell the next team
+
+- Count a board score as one draw. Sending the same image again draws again (section 7).
+- Run the image for as long as the final run will last. Our connection leak needed more sessions than one board run
+  brings (section 8.1).
+- Watch the recordings, not only the scores. The lab scenes' fixed start pose was in ours for two weeks (section 6.3).
+- Check every classifier on real frames. Ours picked the right camera on 98% of simulated scenes and the wrong one
+  in all five real episodes (section 3.1).
+- Clip and cap the commands for the real arm from the start. Simulation never taught the policy the real joint
+  limits (section 6).
+- When simulation chooses something for the real arm, plan how to check it on the real arm. Our weight mix was
+  never compared there, and the finale cannot tell whether it helped (section 6.4).
+- Watch the first minutes of every cloud transfer, and decide before training how the result leaves the machine
+  (section 8.3).
+
 ## 9. Reproducing the entry
 
 The repository holds the serving code of the final entry, v37g, the two tools that prepare weights, and one
@@ -659,9 +760,38 @@ answered our questions in detail.
 
 The code in the repository is under Apache-2.0. MolmoBot, openpi and positronic are Apache-2.0 and PolaRiS is MIT.
 The pi0.5 weights build on PaliGemma and carry their own terms. The repository gives the recipe of the mix, and the
-submitted image on Docker Hub contains the weights. `NOTICE` lists the parts.
+submitted image on Docker Hub contains the weights. `NOTICE` lists the parts. We used no code or model weights from
+other competition teams; section 6.4 uses their published finale results for comparison only.
 
 Most of the code, the experiment scripts and the first drafts of this write-up were written by Claude Code
 (Anthropic), working under our direction on our machines. The reviews of section 8.1 were Claude agents too. The mix
 of section 4.2 was proposed by Gemini 4 Carbon (Google). We decided what to try, what to submit, what to spend and
 when to stop, and we checked the numbers in this write-up against the run records.
+
+## 11. References
+
+- Physical Intelligence et al. π0.5: a Vision-Language-Action Model with Open-World Generalization.
+  arXiv:2504.16054, 2025.
+- A. Khazatsky et al. DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset. arXiv:2403.12945, 2024.
+- A. Jain et al. PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies. arXiv:2512.16881, 2025.
+- Y. Yadav et al. Robust Finetuning of Vision-Language-Action Robot Policies via Parameter Merging.
+  arXiv:2512.08333, 2025. It interpolates the weights of a policy before and after fine-tuning, the closest prior
+  work to our mix that we know of.
+- Y. Kim et al. MolmoSpaces: A Large-Scale Open Ecosystem for Robot Navigation and Manipulation. arXiv:2602.11337,
+  2026.
+- A. Deshpande et al. MolmoB0T: Large-Scale Simulation Enables Zero-Shot Manipulation. arXiv:2603.16861, 2026.
+- J. X. Yang et al. RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies.
+  arXiv:2604.09860, 2026.
+- S. Arkhangelskiy et al. PhAIL: Real-Robot Policy Benchmarking from First Principles. arXiv:2612.16633, 2026.
+
+## 12. Citing this write-up
+
+```bibtex
+@misc{chans2026twopolicies,
+  title        = {Two policies behind one port: team {Chans} in the {Nebius x Positronic} Physical {AI} Competition},
+  author       = {Kang, Chanseok},
+  year         = {2026},
+  howpublished = {\url{https://github.com/goodboychan/phail-two-policies}},
+  note         = {Competition write-up, updated 20 December 2026}
+}
+```

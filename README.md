@@ -4,6 +4,10 @@ The entry of team Chans to the Nebius x Positronic Physical AI Competition (comp
 October to December 2026. One Docker image serves MolmoBot-DROID for MolmoSpaces tasks and a pi0.5 DROID
 joint-position policy for RoboLab tasks, the lab-scene tasks of both simulators, and the real Franka arm.
 
+Results: 0.650 Combined on the board, fourth of 69 at the close; 0.570 in the organisers' final simulation run on
+unpublished tasks, the third-highest of the 14 finalists; 29 of 53 episodes in the finale on the real Franka, out in
+an earlier robot round (`WRITEUP.md`, section 6.4).
+
 `WRITEUP.md` explains what the image does, what each part was worth, what did not work, what it cost and where we
 went wrong. A shorter project page with figures: https://kcsgoodboy.github.io/projects/phail-two-policies/
 A three-minute video of the approach and the results: https://youtu.be/eXL1K3-mbcQ
