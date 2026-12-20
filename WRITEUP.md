@@ -539,8 +539,8 @@ section 6.3 do not run there by design. The finale's server log, which we will a
 the route, camera and step-cap decisions of every session.
 
 **The rehearsal.** The rehearsal of section 6 solved 7 of 10 with v36e, whose real-arm path the final image keeps,
-on the ten tasks of the November check with a 90-second limit. 7 of 10 and 29 of 53 are compatible (Fisher's exact
-test, p 0.49): at a true rate of 55%, 7 or more of 10 happens about one time in four.
+on the ten tasks of the November check with a 90-second limit. 7 of 10 and 29 of 53 do not differ significantly
+(Fisher's exact test, p 0.49): at a true rate of 55%, 7 or more of 10 happens about one time in four.
 
 **What the finale cannot tell.** It ran one configuration, so it cannot say whether the weight mix, chosen on
 RoboLab (section 4.2), helped or hurt on the real arm. We have planned a test that can: the three pi0.5 checkpoints
