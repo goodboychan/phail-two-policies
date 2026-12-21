@@ -422,7 +422,38 @@ Which arm a name stands for is not public before grading, so this table says not
 
 ## Filing record
 
-Nothing filed yet.
+### Round 1, filed 21 December 2026 at 15:31 UTC (22 December, 00:31 in Korea)
+
+- **Filing.** We sent one filing request, at 2026-12-21T15:31:22Z, with client `positronic` 0.4.18. The platform's record gives 2026-12-21T15:32:43Z as the time it received the plan (alias `chans study 1`). The Deviations entry of 22 December was committed before it, at 2026-12-21T15:26:28Z.
+- **No answer to the request itself.** Our client waits 30 seconds for an answer and got none. We sent no second request. The platform's list of our submissions showed the plan within two minutes, with 315 credits reserved. We read the platform's record of the submission at 2026-12-21T15:39:45Z and use its resolved plan in place of the answer (Deviations).
+- **Shape and hash.** `prereg_analysis.py planhash` accepts the resolved plan of that record: it has the registered shape. Its canonical SHA-256 is `7c8e47d94323ff242a207fa43079eb104a7e1cbd999595ae2a0ea3a709bc610d`.
+- **The resolved plan as a file.** `study_plan.round1.filed.resolved.json` (sha256 `704287e9642e757aca65a2c66e016b1fe56697ba7307a18c48b685cdf2186031`) holds the `resolved` part of the record, unchanged, with the record's alias, its time of receipt and the time we read it.
+- **The plan file.** We filed the plan file of section 3. It states no `min_vram_gb`.
+- **Quote.** 18,900,000,000,000 units, 315 credits, for 90 episodes.
+- **Camera side and clutter set.** Each task has one camera side and one clutter set, the same in its ten entries. They are the sides and sets of the read-only resolve of 21 December.
+
+| Task | Camera side | Clutter set |
+|---|---|---|
+| `sponge-in-bowl` | right | Jell-O Chocolate Pudding box, Windex Spray bottle, Magazine, Plastic plum, Pen |
+| `marker-in-mug` | left | Hammer, Network switch, Teddy bear, Colored Wood Block, Maxwell House Coffee can, Sock pair, Soft dice, Table Cloth |
+| `put-spoon-in-mug` | left | LEGO Duplo, Extra large t-shirt, Plastic plum, Coaster, Whiteboard marker, Soft dice |
+
+- **Order.** The order in which the platform runs the three names of each block, by their last digit. Which arm a name stands for is not public before grading.
+
+| Block | sponge-in-bowl | marker-in-mug | put-spoon-in-mug |
+|---|---|---|---|
+| 1 | 2, 1, 3 | 1, 2, 3 | 3, 2, 1 |
+| 2 | 2, 3, 1 | 1, 2, 3 | 3, 2, 1 |
+| 3 | 2, 1, 3 | 3, 2, 1 | 2, 3, 1 |
+| 4 | 3, 2, 1 | 3, 2, 1 | 2, 1, 3 |
+| 5 | 1, 3, 2 | 1, 3, 2 | 3, 1, 2 |
+| 6 | 3, 1, 2 | 1, 3, 2 | 1, 3, 2 |
+| 7 | 2, 1, 3 | 1, 3, 2 | 3, 1, 2 |
+| 8 | 3, 2, 1 | 1, 2, 3 | 2, 3, 1 |
+| 9 | 3, 2, 1 | 3, 1, 2 | 2, 3, 1 |
+| 10 | 1, 3, 2 | 2, 3, 1 | 1, 3, 2 |
+
+- **State when this record was written.** Read at 2026-12-21T15:40:47Z: status `pending`, 0 of 90 episodes done, no run started. No episode had started.
 
 ## Deviations
 
@@ -440,3 +471,7 @@ Under the registered rule such a plan would leave one arm without an episode. We
 - The exception can be used once.
 
 The condition does not depend on a result of an arm that ran. In every other case the registered rule stays.
+
+### 22 December 2026 in Korea (21 December, 15:39 UTC), at filing: the platform's record in place of its answer
+
+Section 3 says: "The order and the scene that count are the ones in the platform's answer to the first filing that it accepts and runs." Our client got no answer to the filing request within its 30 seconds, and the platform accepted the plan. We did not send the request again, because a second request could have filed the plan twice. The order and the scene that count are those of the platform's record of this submission, read 8 minutes after the request (Filing record). Nothing else changes.
