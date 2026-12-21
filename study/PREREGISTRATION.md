@@ -426,4 +426,17 @@ Nothing filed yet.
 
 ## Deviations
 
-None yet.
+### 22 December 2026, before filing: a plan that the platform ends after a failed start
+
+Section 3 says: "Once an episode of the study has run, we do not file again in round 1 and we do not stop the run."
+
+On 22 December 2026 the platform wrote about an image that fails to start: "The plan does not stop. The platform starts that image once more, and meanwhile the episodes of your ready images run. If the second start also fails, each episode of that image ends with an error, and each episode gets up to 3 tries. When one episode has used its 3 tries, the platform ends the whole plan, cancels the episodes that did not run, and sends you a mail with the error."
+
+Under the registered rule such a plan would leave one arm without an episode. We add one exception, fixed before filing:
+
+- It applies only if the platform itself ends the plan, its mail names a failed start of an image, and no episode of that image was recorded.
+- The episodes that the ended plan recorded are published with their records. They are part of no test.
+- We repair the fault and file the whole plan again, all 90 episodes, with the same names, assignment and seed. If the repair changes an image or the plan file, Deviations gets the new hashes before the new filing.
+- The exception can be used once.
+
+The condition does not depend on a result of an arm that ran. In every other case the registered rule stays.
