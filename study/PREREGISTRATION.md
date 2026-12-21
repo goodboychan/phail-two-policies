@@ -455,6 +455,21 @@ Which arm a name stands for is not public before grading, so this table says not
 
 - **State when this record was written.** Read at 2026-12-21T15:40:47Z: status `pending`, 0 of 90 episodes done, no run started. No episode had started.
 
+### Round 1, the run and the first download, 21 December 2026 (22 December in Korea)
+
+- **Run.** The platform's record gives 2026-12-21T16:39:28Z as the start of the run. Our status reads, which show counts and states only, gave 89 of 90 episodes done at 2026-12-21T19:00:35Z and the status `finished` with 90 of 90 done at 2026-12-21T19:03:36Z. The platform did not end the plan and its record names no reason. The exception of the first Deviations entry was not used.
+- **Charge.** 15,210,000,000,000 units (253.5 credits) of the 315 credits reserved.
+- **First download.** Started at 2026-12-21T19:05:41Z and ended at 2026-12-21T19:44:18Z, with client `positronic` 0.4.18: 4,512 files, 1.8 GiB by `du`.
+- **Inventory.** `blind_coding.py manifest` (sha256 `d838d22ca4eb00b0fc760ace165a55d70145058dc389df4f68929c0601d58470`, unchanged), given the download and the resolved plan file above, ran at 19:44 UTC and printed one line: "attempts found 90; scheduled episodes 90, of them without an attempt 0, with several attempts 0, with an attempt that counts 90; attempts that cannot be ordered 0; verdict words outside the platform's vocabulary: 0; inventory sha256 02a9b4ba9b00cd5801f87a5fd9f766c7adf5bbb7abe8e95ed499999b58b5e731".
+- **The inventory's SHA-256** is `02a9b4ba9b00cd5801f87a5fd9f766c7adf5bbb7abe8e95ed499999b58b5e731`.
+- **Episode folders without statics.** None. The download holds 90 episode folders, each with statics and metadata.
+- **Runs.** The download holds the episodes in 9 attempt folders of 10 episodes each, and each folder holds one task: `sponge-in-bowl` in folders 1, 3 and 5, `marker-in-mug` in 2, 4 and 6, `put-spoon-in-mug` in 7, 8 and 9. The three folders of a task hold its episodes 1 to 10, 11 to 20 and 21 to 30 in plan order. So 6 of the 30 blocks, blocks 4 and 7 of each task, have their three episodes in two folders. The first episode started at 2026-12-21T17:14:21Z and the last at 2026-12-21T19:00:05Z, by the creation times in the download.
+- **Two stations.** The statics hold two values of `workspace_bounds`, and the videos show two rooms. The statics do not name a station; that there are two is our reading. All 30 `sponge-in-bowl` episodes have the first value and all 30 `marker-in-mug` episodes the second. Of the `put-spoon-in-mug` episodes, the 20 of folders 7 and 8 have the first value and the 10 of folder 9 the second, and the videos show the clutter of this task laid out differently in the two rooms. Folders 1 to 6 alternate between the two values and overlap in time (folder 1 from 17:14:21Z, folder 2 from 17:18:12Z).
+- **One block on two stations.** Block 7 of `put-spoon-in-mug` has two episodes with one value and one episode with the other. The other 29 blocks have one value each. Section 3 said that we did not know whether the three episodes of a block share one layout; in this block they do not. The tests are run as registered.
+- **Overlays.** `blind_coding.py contact` wrote the first, middle and last frame of each of the three cameras of all 90 counted episodes (finished at 2026-12-21T20:05:00Z), and the preparer looked at all of them. No camera shows a clock, a name or any other overlay; the only text is printed on objects on the table. No crop is applied.
+- **Exceptions.** None entered.
+- **What has been shown.** The script printed only the line above. No verdict has been displayed, and the assignment and the private plan files have not been opened since the filing.
+
 ## Deviations
 
 ### 22 December 2026, before filing: a plan that the platform ends after a failed start
