@@ -1,0 +1,162 @@
+# Team Chans, real-arm study (PREREGISTRATION.md). The plan to be filed, with two kinds of value replaced:
+# the account id, and the image reference of every endpoint. Each image is one of the three of
+# section 1 of PREREGISTRATION.md. Which image a name stands for is fixed by the two hashes in
+# section 3 and is published after grading.
+request_type: {type: private_eval, org: <omitted>}
+rig_shape: franka
+alias: chans study 1
+episodes_per_endpoint: 1
+cap_per_episode_sec: 90
+policy_preset: production
+scene_seed: chans-study-1
+tasks:
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s01-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s01-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s01-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s02-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s02-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s02-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s03-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s03-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s03-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s04-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s04-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s04-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s05-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s05-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s05-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s06-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s06-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s06-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s07-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s07-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s07-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s08-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s08-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s08-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s09-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s09-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s09-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: sponge-in-bowl
+    endpoints:
+      - {name: s10-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s10-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: s10-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m01-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m01-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m01-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m02-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m02-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m02-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m03-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m03-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m03-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m04-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m04-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m04-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m05-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m05-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m05-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m06-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m06-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m06-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m07-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m07-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m07-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m08-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m08-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m08-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m09-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m09-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m09-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: marker-in-mug
+    endpoints:
+      - {name: m10-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m10-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: m10-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p01-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p01-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p01-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p02-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p02-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p02-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p03-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p03-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p03-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p04-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p04-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p04-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p05-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p05-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p05-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p06-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p06-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p06-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p07-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p07-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p07-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p08-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p08-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p08-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p09-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p09-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p09-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+  - task_id: put-spoon-in-mug
+    endpoints:
+      - {name: p10-1, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p10-2, kind: image, wire: websocket, image: "<omitted until grading is finished>"}
+      - {name: p10-3, kind: image, wire: websocket, image: "<omitted until grading is finished>"}

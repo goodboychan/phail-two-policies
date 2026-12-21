@@ -1,0 +1,2788 @@
+{
+ "episodes_total": 90,
+ "tasks": [
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s01-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s01-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s01-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s01-2",
+    "s01-3",
+    "s01-1"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s02-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s02-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s02-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s02-2",
+    "s02-1",
+    "s02-3"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s03-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s03-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s03-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s03-3",
+    "s03-2",
+    "s03-1"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s04-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s04-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s04-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s04-2",
+    "s04-1",
+    "s04-3"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s05-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s05-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s05-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s05-2",
+    "s05-1",
+    "s05-3"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s06-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s06-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s06-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s06-3",
+    "s06-1",
+    "s06-2"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s07-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s07-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s07-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s07-3",
+    "s07-2",
+    "s07-1"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s08-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s08-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s08-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s08-2",
+    "s08-3",
+    "s08-1"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s09-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s09-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s09-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s09-2",
+    "s09-3",
+    "s09-1"
+   ]
+  },
+  {
+   "task_id": "sponge-in-bowl",
+   "endpoints": [
+    {
+     "name": "s10-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s10-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "s10-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "right"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Jell-O Chocolate Pudding box",
+    "Windex Spray bottle",
+    "Magazine",
+    "Plastic plum",
+    "Pen"
+   ],
+   "episode_order": [
+    "s10-3",
+    "s10-1",
+    "s10-2"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m01-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m01-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m01-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m01-3",
+    "m01-1",
+    "m01-2"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m02-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m02-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m02-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m02-3",
+    "m02-1",
+    "m02-2"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m03-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m03-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m03-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m03-2",
+    "m03-3",
+    "m03-1"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m04-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m04-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m04-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m04-3",
+    "m04-1",
+    "m04-2"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m05-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m05-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m05-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m05-1",
+    "m05-2",
+    "m05-3"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m06-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m06-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m06-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m06-1",
+    "m06-3",
+    "m06-2"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m07-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m07-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m07-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m07-2",
+    "m07-1",
+    "m07-3"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m08-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m08-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m08-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m08-3",
+    "m08-2",
+    "m08-1"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m09-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m09-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m09-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m09-1",
+    "m09-2",
+    "m09-3"
+   ]
+  },
+  {
+   "task_id": "marker-in-mug",
+   "endpoints": [
+    {
+     "name": "m10-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m10-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "m10-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "Hammer",
+    "Network switch",
+    "Teddy bear",
+    "Colored Wood Block",
+    "Maxwell House Coffee can",
+    "Sock pair",
+    "Soft dice",
+    "Table Cloth"
+   ],
+   "episode_order": [
+    "m10-1",
+    "m10-2",
+    "m10-3"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p01-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p01-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p01-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p01-3",
+    "p01-1",
+    "p01-2"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p02-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p02-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p02-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p02-2",
+    "p02-3",
+    "p02-1"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p03-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p03-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p03-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p03-2",
+    "p03-1",
+    "p03-3"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p04-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p04-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p04-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p04-3",
+    "p04-1",
+    "p04-2"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p05-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p05-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p05-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p05-1",
+    "p05-3",
+    "p05-2"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p06-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p06-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p06-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p06-1",
+    "p06-2",
+    "p06-3"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p07-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p07-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p07-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p07-2",
+    "p07-3",
+    "p07-1"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p08-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p08-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p08-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p08-1",
+    "p08-2",
+    "p08-3"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p09-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p09-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p09-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p09-1",
+    "p09-3",
+    "p09-2"
+   ]
+  },
+  {
+   "task_id": "put-spoon-in-mug",
+   "endpoints": [
+    {
+     "name": "p10-1",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p10-2",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    },
+    {
+     "name": "p10-3",
+     "kind": "image",
+     "wire": "websocket",
+     "address": null,
+     "provider": null,
+     "spec": null,
+     "query": null,
+     "policy_spec": null,
+     "episodes": 1,
+     "cap_per_episode_sec": null,
+     "policy_preset": null
+    }
+   ],
+   "cap_per_episode_sec": 90,
+   "policy_preset": "production",
+   "tote_placement": "none",
+   "start_pose": "nominal",
+   "camera_vantage": "droid",
+   "external_cameras": {
+    "side": "left"
+   },
+   "clutter": {
+    "count_min": 4,
+    "count_max": 8,
+    "large_cap": 1,
+    "medium_cap": 2
+   },
+   "clutter_objects": [
+    "LEGO Duplo",
+    "Extra large t-shirt",
+    "Plastic plum",
+    "Coaster",
+    "Whiteboard marker",
+    "Soft dice"
+   ],
+   "episode_order": [
+    "p10-2",
+    "p10-3",
+    "p10-1"
+   ]
+  }
+ ],
+ "rig_shape": "franka",
+ "credit_quote": {
+  "terms": {
+   "version": "a0c35b450e1c5221d07cf61b9b3b3214c7d7bb39d05cceb214610a2e5e65a9e1",
+   "episode_units": 120000000000,
+   "minute_units": 60000000000,
+   "duration_rounding_sec": 10
+  },
+  "lines": [
+   {
+    "task_pos": 0,
+    "endpoint": "s01-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 0,
+    "endpoint": "s01-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 0,
+    "endpoint": "s01-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 1,
+    "endpoint": "s02-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 1,
+    "endpoint": "s02-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 1,
+    "endpoint": "s02-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 2,
+    "endpoint": "s03-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 2,
+    "endpoint": "s03-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 2,
+    "endpoint": "s03-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 3,
+    "endpoint": "s04-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 3,
+    "endpoint": "s04-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 3,
+    "endpoint": "s04-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 4,
+    "endpoint": "s05-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 4,
+    "endpoint": "s05-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 4,
+    "endpoint": "s05-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 5,
+    "endpoint": "s06-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 5,
+    "endpoint": "s06-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 5,
+    "endpoint": "s06-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 6,
+    "endpoint": "s07-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 6,
+    "endpoint": "s07-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 6,
+    "endpoint": "s07-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 7,
+    "endpoint": "s08-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 7,
+    "endpoint": "s08-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 7,
+    "endpoint": "s08-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 8,
+    "endpoint": "s09-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 8,
+    "endpoint": "s09-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 8,
+    "endpoint": "s09-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 9,
+    "endpoint": "s10-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 9,
+    "endpoint": "s10-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 9,
+    "endpoint": "s10-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 10,
+    "endpoint": "m01-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 10,
+    "endpoint": "m01-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 10,
+    "endpoint": "m01-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 11,
+    "endpoint": "m02-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 11,
+    "endpoint": "m02-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 11,
+    "endpoint": "m02-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 12,
+    "endpoint": "m03-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 12,
+    "endpoint": "m03-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 12,
+    "endpoint": "m03-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 13,
+    "endpoint": "m04-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 13,
+    "endpoint": "m04-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 13,
+    "endpoint": "m04-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 14,
+    "endpoint": "m05-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 14,
+    "endpoint": "m05-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 14,
+    "endpoint": "m05-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 15,
+    "endpoint": "m06-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 15,
+    "endpoint": "m06-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 15,
+    "endpoint": "m06-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 16,
+    "endpoint": "m07-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 16,
+    "endpoint": "m07-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 16,
+    "endpoint": "m07-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 17,
+    "endpoint": "m08-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 17,
+    "endpoint": "m08-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 17,
+    "endpoint": "m08-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 18,
+    "endpoint": "m09-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 18,
+    "endpoint": "m09-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 18,
+    "endpoint": "m09-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 19,
+    "endpoint": "m10-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 19,
+    "endpoint": "m10-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 19,
+    "endpoint": "m10-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 20,
+    "endpoint": "p01-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 20,
+    "endpoint": "p01-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 20,
+    "endpoint": "p01-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 21,
+    "endpoint": "p02-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 21,
+    "endpoint": "p02-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 21,
+    "endpoint": "p02-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 22,
+    "endpoint": "p03-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 22,
+    "endpoint": "p03-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 22,
+    "endpoint": "p03-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 23,
+    "endpoint": "p04-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 23,
+    "endpoint": "p04-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 23,
+    "endpoint": "p04-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 24,
+    "endpoint": "p05-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 24,
+    "endpoint": "p05-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 24,
+    "endpoint": "p05-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 25,
+    "endpoint": "p06-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 25,
+    "endpoint": "p06-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 25,
+    "endpoint": "p06-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 26,
+    "endpoint": "p07-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 26,
+    "endpoint": "p07-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 26,
+    "endpoint": "p07-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 27,
+    "endpoint": "p08-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 27,
+    "endpoint": "p08-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 27,
+    "endpoint": "p08-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 28,
+    "endpoint": "p09-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 28,
+    "endpoint": "p09-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 28,
+    "endpoint": "p09-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 29,
+    "endpoint": "p10-1",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 29,
+    "endpoint": "p10-2",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   },
+   {
+    "task_pos": 29,
+    "endpoint": "p10-3",
+    "count": 1,
+    "cap_ns": 90000000000,
+    "max_units": 210000000000
+   }
+  ],
+  "total_units": 18900000000000
+ },
+ "dagger": false
+}

@@ -1,0 +1,429 @@
+# Pre-registration: a 75/25 weight mix of two pi0.5 checkpoints against its two parents on a real Franka
+
+Team Chans (Chanseok Kang). Version of 21 December 2026, as registered.
+
+**Status: registered, not yet filed.** The registration is the commit that adds this file to our public repository (github.com/goodboychan/phail-two-policies), made before the first study episode runs. The date of that public commit is the date of the registration. After registration, the sections above "Filing record" are not changed; every later change is added to Deviations with a date and a reason.
+
+**Before registration** (each item is either done or recorded in this file):
+
+1. Ask the platform:
+   - whether the operator and the person who judges success can see endpoint names or image references;
+   - how the plan resolver draws the episode order;
+   - whether the three episodes of a block can share one clutter layout;
+   - whether a plan with 30 task entries and 90 endpoint names is acceptable to run (how many containers it starts, and the operator's load).
+
+   *Recorded, 21 December 2026.* For the second and third items we have no answer beyond the platform's email of 4 December 2026, which section 3 quotes; section 3 states what we do not know as limits. On the first item we have the platform's statements of 4 and 21 December 2026 ("Blinding on the rig" in section 3). The platform answered the fourth item on 21 December 2026 ("The platform's answer on the plan's shape" in section 3).
+2. Make the endpoint names carry no information about the arm, and record the assignment only as hashes, to be opened after grading.
+
+   *Done, 21 December 2026* (section 3).
+3. Fill in the authors, and update the hashes of the scripts in section 5 if they change.
+
+   *Done, 21 December 2026.*
+
+## 1. Background
+
+We compare three checkpoints of the pi0.5 DROID policy (joint-position actions):
+
+| Arm | Weights | Image (docker.io/kcsgoodboy/molmobot-droid@) |
+|---|---|---|
+| `droid` | stock `pi05_droid_jointpos` | `sha256:de9b772c9fbf419cdfb10dce7d3dbf6798f9c1c69a9eb77094e7e32e0fd71b02` |
+| `polaris` | the PolaRiS co-trained checkpoint (arXiv 2512.16881) | `sha256:0c081d88f868377c106105c14b5b4d5274d9edb87409d5a6b1f05753e3679f1b` |
+| `mix` | weighted average, 0.75 of the PolaRiS checkpoint and 0.25 of `pi05_droid_jointpos` (`tools/soup.py`) | `sha256:78ee39a1902f2d77da5ceaa0c4ede8cdef2332014a311dfe61cc3b2aded621b2` |
+
+The `mix` image is our competition image v36e and the `polaris` image is v36c. The `droid` image was built from our earlier image v35n, which holds the stock checkpoint, with v36e's serving code and settings added on top. A file comparison of the three images (`study_prep.sh`, 4 December 2026) found differences only in the pi0.5 checkpoint directory. Their configurations (entrypoint, command, environment) are identical.
+
+The statements in this section about earlier runs, image comparisons and dates are ours. The files that support them (`decomp-1207.txt`, `study_prep.sh`, the platform's emails) are kept with the study; a reader cannot check all of them from this repository alone.
+
+**Simulator results.** These are local RoboLab runs: 40 tasks with 6 episodes each, so 240 episodes per run.
+
+| Arm | All runs | Mean | Runs with the study's serving code and settings | Mean |
+|---|---|---|---|---|
+| `droid` | 42, 44, 54 | 46.7 (19.4%) | 44, 54 | 49.0 |
+| `polaris` | 56, 59, 61, 61 | 59.25 (24.7%) | 61 | 61.0 |
+| `mix` | 87, 75, 86, 74 | 80.5 (33.5%) | 87, 74 | 80.5 |
+
+- **The other runs used earlier serving code or test settings:**
+  - one `droid` run and one `polaris` run used older serving code;
+  - two `polaris` runs used image v36b, one of them with a gripper test setting;
+  - one `mix` run used different batching code;
+  - one `mix` run scaled the start noise by 0.6.
+
+  Details are in `decomp-1207.txt`.
+- **How the weight 0.25 was chosen.** It was chosen during the competition on the run that scored 87. The only run with the study's code made after that choice scored 74.
+- **Other weights.**
+  - Single runs at weights 0.125 and 0.35 scored 70 and 72.
+  - A run at 0.5 was stopped after 132 episodes. On the 22 tasks it finished, it had 45 successes against 55 for the 0.25 run.
+- The simulator order of the run means is `droid` < `polaris` < `mix`. It is an order of means over 40 tasks under the mixed settings above. It does not say that `mix` is ahead on every task (E1 names one where it is behind).
+- This study is the first planned comparison of the three checkpoints under matched conditions on the real arm, and the first real-arm run on these three tasks for any of them.
+
+The PolaRiS paper uses co-trained checkpoints to evaluate policies in simulation; its real-world rollouts are of the policies being evaluated. We have not found an independently published real-arm result for the co-trained checkpoint itself. Our own earlier real-arm runs of it are in the next table (8 episodes).
+
+**Real-arm results we had before registration.** All ran on the same platform and rig as this study.
+
+| Date (2026) | Image | Weights | Tasks | Limit | Judged a success |
+|---|---|---|---|---|---|
+| 26 November | v35n | stock checkpoint | `move-mug-left`, `cube-out-of-the-bowl`, 2 episodes each | 120 s | 4 of 4 |
+| 28 November | v36b | PolaRiS checkpoint | the same two tasks, 2 episodes each | 120 s | 4 of 4 |
+| 29 November | v36c (the `polaris` image) | PolaRiS checkpoint | the same two tasks, 2 episodes each | 120 s | 4 of 4 |
+| 1 December | v36e (the `mix` image) | the mix | the same two tasks, 2 episodes each | 90 s | 4 of 4 |
+| 7 December | v36e (the `mix` image) | the mix | the ten tasks of the organisers' November robot check, 1 episode each | 90 s | 7 of 10 |
+| 14 to 16 December | v37g, our final competition entry | the mix | the competition finale: 53 episodes over 17 instructions | 120 s | 29 of 53 |
+
+- v35n and v36b are earlier images, not images of this study. v37g serves real-arm sessions with the same weights and the same inference and action code as v36e. This is from our own build of v37g, which changed how simulation sessions are served and added the closing of the pi0.5 connection when a real-arm session ends.
+- So before registration we had 67 real-arm episodes of the `mix` arm's policy (4, 10 and 53), 4 episodes of the `polaris` image, 4 episodes of the PolaRiS checkpoint in an earlier image, and 4 episodes of the stock checkpoint in an earlier image. The `droid` image itself has not run on the real arm.
+- None of these runs used the study's three tasks. In the finale, the instructions nearest to them were "Put the marker in the bowl" (3 of 3), "Put the spoon in the bowl" (3 of 4) and "Pick up the spoon from the bowl and put it in the cup" (0 of 1).
+- No run compared the arms under the same conditions.
+- **Finale records received before registration.** On 21 December 2026 the organisers sent us a table of the 53 finale episodes (start time, instruction, verdict, the operator's reason for stopping, notes) and our container's log for 44 of them. The dates in the finale row above are from that table. The limit and the episode lengths below are from the public replays of the finale, where the longest episodes last 120.0 s.
+  - Of the 24 episodes not judged a success, the operator stopped 12 because the arm had moved an object that was not part of the task, 5 ran to the 120 s limit, the operator stopped 3 because the task could no longer be done and 3 for safety, and 1 has no reason recorded.
+  - The 29 successes took 9 to 84 s (median 21 s).
+  - Two of the 12 episodes stopped for a moved object carry the verdict `Ran out of time`. Section 4 counts `Fail` and `Ran out of time` the same way, so this does not change an outcome.
+  - In all 44 logged episodes the container served the session with the pi0.5 policy and the real-arm settings.
+  - These records concern the `mix` arm's policy only. After reading them we changed no hypothesis, test, task, sample size or limit.
+- **How the three tasks were chosen.** They were fixed on 4 December 2026. `marker-in-mug` and `sponge-in-bowl` are the tasks of the example rig plan that the organisers sent to teams. `put-spoon-in-mug` has a simulator counterpart, on which the mix was the weakest arm (E1). No real-arm result of ours on these three tasks existed then or exists now.
+- **What was fixed when.**
+  - The three images, the three tasks, 10 episodes per arm and task, and the 90 s limit were fixed in our plan file of 4 December 2026, before the rehearsal of 7 December and the finale.
+  - The hypotheses, tests and second-round rules were first drafted on 15 December 2026.
+  - The finale results were published on 18 December. On 19 December we added the rows of the table in section 2 for results in which `mix` is behind, and changed the second-round rule from "H1 rejected with `mix` ahead, H2 not rejected" to "H1 rejected in either direction, H2 not rejected". The hypotheses, the tests, alpha, the tasks and the sample size did not change.
+  - On 21 December, after an outside review of the draft, we changed how the plan is laid out and who draws the assignment (section 3), and we:
+    - stated what the primary test assumes (section 5);
+    - softened the first row of the table in section 2;
+    - added the adjudication manifest (section 4);
+    - replaced the run-order check (section 5);
+    - added a third model fit to S3;
+    - stopped printing the H2 test when H1 is not rejected;
+    - tightened the scripts' checks.
+  - Later on 21 December, after a second outside review, we:
+    - stated the null hypothesis of H1 and H2 as the one the test controls, and reworded the table of section 2 to match;
+    - made the choice of the attempt that counts a fixed rule on the platform's verdict words, applied by the script (section 4);
+    - bound the analysis to the plan file, to the platform's answer and to the outcomes frozen before grading (section 5);
+    - added rules for a refused, cancelled or interrupted filing (section 3).
+  - After a third outside review the same day, we tightened the wording of the statistical conditions (section 5), made the scripts refuse incomplete or inconsistent downloads, required the server log for the one exception of section 4, and bound the grades in the analysis to the committed score sheets. One kind of incomplete download is not refused: an episode folder without statics is listed and cannot count (section 4).
+  - After a fourth outside review the same day, we:
+    - made a folder without statics unable to count in any case, and made the scripts refuse a record that names a key twice, an episode id that is not 32 lowercase hexadecimal characters, and an attempt of a study task under a name that is not in the plan;
+    - required a quoted line of the server log for the exception, made its result independent of the order in which exceptions are entered, and added the log to what we publish;
+    - made `regrade` and `merge` compare the full set of source videos with the set that was coded;
+    - made the analysis check the resolved list of clutter objects and check each score sheet against its key row by row;
+    - narrowed several statements of sections 3 to 7 to what the scripts and the randomisation give.
+  - Through the changes of 21 December, the arms compared, the primary test, alpha, the fixed sequence, the tasks, the sample size and the second-round rules stayed the same. No study episode had run.
+
+## 2. Questions and hypotheses
+
+Primary, tested in this fixed order:
+
+- **H1.** `mix` against `droid`. Null hypothesis: exchanging the two checkpoints changes no episode's result (the sharp null of section 5). Alternative: it changes some (two-sided; the simulator predicts that `mix` succeeds more often).
+- **H2.** `mix` against `polaris`, with the same null and alternative for this pair. H2 is tested only if H1 is rejected.
+
+Earlier drafts worded H1 and H2 as "the success rate of `mix` differs from that of `droid`" (or `polaris`). The test does not hold its error rate for every way in which pooled success rates can be equal, so the null is now stated as the one it does control (section 5).
+
+What a rejection would support. In the table, "X ahead of Y" means: the null for that pair is rejected, and X won more of the discordant pairs than Y. Every claim is about these three tasks on this rig.
+
+| Result | Claim |
+|---|---|
+| H1 rejected with `mix` ahead, H2 not rejected | `mix` ahead of `droid`. The study does not show whether `mix` differs from `polaris`. |
+| H1 and H2 rejected, both with `mix` ahead | `mix` ahead of both parents |
+| H1 rejected with `mix` ahead, H2 rejected with `polaris` ahead | `mix` ahead of `droid`, `polaris` ahead of `mix` |
+| H1 rejected with `droid` ahead, H2 not rejected | `droid` ahead of `mix`. The study does not show whether `mix` differs from `polaris`. |
+| H1 rejected with `droid` ahead, H2 rejected with `mix` ahead | `droid` ahead of `mix`, `mix` ahead of `polaris` |
+| H1 and H2 rejected, both with `mix` behind | both parents ahead of `mix` |
+
+If H1 is rejected and H2 is not estimable (section 5), the claim about `mix` and `droid` stands and the study says nothing about `mix` and `polaris`.
+
+Limits of every row:
+
+- A rejection is evidence against the sharp null of that pair, under the conditions of section 5 and with the test's error rate. "Ahead" describes the observed direction of the discordant pairs. Neither the rejection nor that direction establishes the sign or the size of an average effect of the checkpoint.
+- The effect sizes of section 5 describe the differences seen in these episodes.
+- Carryover from one episode to the next, or a judge who can tell the arms apart, could also cause a rejection.
+- The study compares three fixed checkpoints. A difference between two of them does not by itself show that co-training or weight averaging caused it.
+- None of these results tests the weight 0.25 against other weights.
+- A rejection is about the three tasks pooled. It does not show a difference on each task.
+- When H2 is not rejected, the study has not shown that `mix` and `polaris` are equal. When H1 is not rejected, H2 is not tested at all.
+
+Secondary. These are reported without multiplicity correction and labelled exploratory.
+
+- S1. `polaris` against `droid`, with the same test and the same kind of null hypothesis.
+- S2. The comparisons on the step score (section 4).
+- S3. A conditional logistic model with arm and block terms (section 5), fitted three ways: without slot position, with one slot effect for all tasks, and with a slot effect for each task.
+- S4. The observed order of the three arms' pooled success rates, and whether it matches the simulator order. This is descriptive and not a test.
+- S5. Success by task and arm, and by slot position (first, second or third in the block of three), for each task and for all three tasks together, with all arms counted together. With it, the number of scheduled episodes of each arm in each slot. This is descriptive and not a test.
+- If H1 is not rejected, H2 is not tested. For `mix` against `polaris` we then report only the number of pairs and the mean paired difference with its bootstrap interval. We report no p-value, no exact interval and no count of discordant pairs for it. In the sensitivity analysis of section 5, an H2 that is not tested is not reported at all.
+
+Exploratory. These are stated now so they cannot be chosen after the fact.
+
+- E1. In the simulator the mix was the weakest arm on the spoon task: 0.8 successes per 6 episodes against 2.0 for `droid` and 2.5 for `polaris` (SpoonInMugTask). We will report which arm has strictly the fewest successes on `put-spoon-in-mug`, and report a tie as a tie. If the arms have unequal numbers of judged episodes on that task, we report the counts and name no weakest arm. With 10 episodes per arm this is descriptive only.
+- E2. Time to success, by arm. Our earlier downloads from this rig hold no success mark, and their videos do not play in real time. E2 is reported only if a rule that reads a time for every success from the download is added to Deviations before the manifest is frozen, because the time is a column of the frozen table of outcomes.
+
+## 3. Design
+
+- **Shape of the plan.**
+  - The study has 90 episodes: 3 tasks, 10 blocks per task, 3 episodes per block. Each block runs every arm once.
+  - The plan lists every block as its own task entry: 10 entries for each task, 30 in all.
+  - Each entry has three endpoints, and each endpoint runs one episode. Every endpoint has its own name, so the plan has 90 names. Entry k of a task has the names `<letter><k>-1`, `<letter><k>-2` and `<letter><k>-3`, for example `s01-1`, `s01-2`, `s01-3`. The letter is `s` for `sponge-in-bowl`, `m` for `marker-in-mug` and `p` for `put-spoon-in-mug`.
+  - All entries state the same scene seed.
+- **Assignment of arms to names.**
+  - For each block, we assigned the three arms to the block's three names by a random permutation. Each of the six permutations has the same probability, and the 30 draws are independent. The random numbers come from `os.urandom` (`make_blind_plan.py`, 21 December 2026).
+  - The assignment is kept out of this repository until grading is finished.
+  - The names tell nothing about the arm: the same name pattern is used in every block, and which arm gets which name differs from block to block at random.
+- **Records of the assignment.** Two hashes fix it now:
+  - sha256(salt ‖ `s01-1=<arm>,s01-2=<arm>,...,p10-3=<arm>`) = `ecb412399d075fae39eec8037dbe35f5f0aa0fa4393ef51b4323f29fb5214f5f`. The names are in plan order, the salt is 32 random bytes and the text is ASCII. `prereg_analysis.py` refuses an assignment that does not give this hash.
+  - A copy of the plan file to be filed has sha256 `ae230266c248d45acff30c17b9493906e08878c99b09088a4a4d5cc38ad57242`. It differs from the file to be filed in three ways: the account id is replaced, the comment lines at its top are others, and one of them holds a random nonce. It holds the image reference of every name.
+  - After grading we publish the assignment, the salt and that plan file (section 8). The analysis does not run without that plan file: it checks the file's SHA-256 against this record, and that every name's image in it is the image of its arm in section 1.
+  - What these records cannot show: that the file we publish later is the file the platform received. The platform's answer to a filing does not repeat the image references.
+- **Plan files in this repository.**
+  - `study_plan.public.yaml` (sha256 `443fd8e6ce2d5d6a2e2db71751a87a43a1302d288a521fd3a92c65e6db130a88`) is the plan to be filed, with our account id and the image references replaced by placeholders. Apart from the comment lines at its top, those are its only differences from the file to be filed.
+  - `study_plan.prefiling.resolved.json` (sha256 `20b926a2dff1640fc2fb77beb50055a50a9f842b2c72bea3cc6661c7008e0248`) is the platform's answer to one read-only resolve of that plan on 21 December 2026, published unchanged. Nothing was filed. It shows that the platform accepts the plan, quotes 315 credits and gives each task one camera side and one clutter set. Its episode order is not the order of the study (next item). In the canonical form of the next item its resolved plan has sha256 `79165d5f1eedc78f6ff42c84d45b6d1528dd9c61bdf57860b0296357962a20ab`.
+- **Filing.**
+  - The platform draws the episode order of each entry when the plan is filed, and it may draw the scene again. The order and the scene that count are the ones in the platform's answer to the first filing that it accepts and runs.
+  - We check that answer with `prereg_analysis.py planhash`. It stops unless the answer has the registered shape (section 5). It prints the SHA-256 of the answer's resolved plan in a canonical form: JSON with sorted keys, no spaces, UTF-8. This hash does not depend on how a file is laid out.
+  - In a public commit we then add to "Filing record": that SHA-256, the time of filing, the answer's resolved plan as a file, and the camera side and clutter set of each task. We make the commit as soon as the filing returns. If an episode starts before the commit, the Filing record says so.
+  - Our commit cannot prove on its own that this is the first answer. The platform keeps its own record of every filing, and under condition P below the test does not depend on the order drawn.
+  - If the platform refuses the filing, nothing runs. We change only what the refusal names, record the change in Deviations, and file again.
+  - If the accepted answer does not have the registered shape, or if a fault that concerns all episodes is found before any episode has run (for example an image that does not start), we ask the platform to cancel the plan. We record this in the Filing record, repair the fault, and file again with the same names, assignment and seed.
+  - If the repair changes an image or the plan file, the hashes of this section no longer fit. Before we file again, Deviations gets the new image reference, the new hash of the plan file and the new hash of `prereg_analysis.py`, which holds these values. The assignment and its hash stay.
+  - Once an episode of the study has run, we do not file again in round 1 and we do not stop the run. If the run stops before all 90 episodes are done and the platform cannot resume the same plan, the episodes that did not run are missing.
+  - If we notice only after an episode has run that the answer does not have the registered shape, the registered analysis cannot be done. We then report the episodes as a description, without the tests, and say why.
+  - If the answer gives a task more than one camera side or clutter set, the study runs as filed, and the Filing record and the analysis output say so.
+- **Rig.** Positronic Franka, private evaluation, production policy preset, 90 s limit per episode, scene seed `chans-study-1`. Quoted at 315 credits.
+- **Tasks.** `sponge-in-bowl`, `marker-in-mug` and `put-spoon-in-mug`.
+  - The plan fixes for each task: the start pose (nominal), the camera vantage (DROID), the side of the external camera and the set of clutter objects. In the read-only resolve all ten entries of a task had the same camera side and the same clutter set: right and 5 objects for `sponge-in-bowl`, left and 8 objects for `marker-in-mug`, left and 6 objects for `put-spoon-in-mug`.
+  - The plan allows 4 to 8 clutter objects per episode and does not fix where they are placed.
+  - We do not know whether the three episodes of a block share one clutter layout, or how the scene is reset between episodes. The downloaded data may not show it. We record what they show.
+- **Order inside a block.**
+  - The platform draws the order in which the three names of an entry run. We cannot set it in the plan.
+  - The order of the arms in a block follows from two draws: ours (which arm has which name) and the platform's (which name runs first, second, third).
+  - We do not rely on the platform's draw being uniform. In two earlier read-only resolves of a plan with three endpoints (4 and 21 December 2026), its orders looked uneven: on 21 December one order filled 5 of the 10 blocks in two of the three tasks. Under uniform, independent draws the probability that at least two of three tasks have an order in 5 or more blocks is 2.42%. We computed this after seeing the draw, so it is weak evidence, and it is the reason for the design above.
+  - The platform described its draw on 4 December 2026 for a plan with three endpoints: "On each task, the episodes of the endpoints interleave in a random order that the plan draws once. With the same count for each endpoint, each group of three episodes runs each checkpoint one time, in a new random order for each group."
+- **What our own assignment gives.** Call condition P: the whole set of orders that the platform draws for the 30 entries is independent of our whole assignment. In words, the platform's draw does not use which image a name points to. It may depend on the names, on their order in the plan and on the platform's own random numbers in any way, and its 30 orders may depend on each other.
+  - Under P, the order of the three arms in each block is uniform over the six orders, and independent between blocks, however the platform draws. The reason: given any set of orders of the names, each of our permutations is still uniform and they are still independent.
+  - P is an assumption. The platform receives the image references, so we cannot exclude that its draw uses them. We know of no reason why it would.
+  - With P, for the slots as they are scheduled, a slot effect that is fixed and the same whichever arm runs cannot favour one arm systematically. P alone does not give this balance if episodes are disrupted or go missing in a way that depends on the arm.
+- **Blinding on the rig.** The operator and the person who judges success should not know which arm is running.
+  - The names and the plan's alias (`chans study 1`) carry no arm information.
+  - The platform wrote on 4 December 2026: "The operator does not see which checkpoint serves an episode." and "The operator at the robot or a trained labeler decides the result of each episode."
+  - The platform wrote on 21 December 2026: "the platform already keeps the policy names from the operator and from the labellers. They do not see which policy runs an episode."
+  - These are the platform's statements; we cannot check them ourselves. The statement of 21 December does not name image references. We read "They do not see which policy runs an episode" as covering them. Section 1 lists the image of each arm, so a person who did see the image reference of an episode could tell its arm.
+- **The platform's answer on the plan's shape** (email of 21 December 2026, to our questions about a plan with 30 task entries and 90 endpoint names).
+  - "The platform starts one container for each image, not one for each endpoint name." So the plan starts three containers.
+  - "The start-up time counts neither against the 90-second limit of an episode nor against your credits: an episode starts only when its policy is ready, and we charge only for the recorded episode."
+  - "The 30-entry plan is fine. Please list the 10 entries of each task one after the other: all 10 of the first task, then all 10 of the second, then the third." The plan already lists them this way: entries 1 to 10 are `sponge-in-bowl`, 11 to 20 `marker-in-mug`, 21 to 30 `put-spoon-in-mug` (`study_plan.public.yaml`).
+
+## 4. Outcomes
+
+**Primary outcome.** Success or failure of each scheduled episode, from the platform's verdict. Nobody on our side judges it.
+
+- **The verdict of an attempt** is read the way the platform's own client reads it: the final label after review if there is one, else the provisional verdict, else the operator's score.
+- **Scored attempts.** `Success` is a success. `Fail`, `Ran out of time` and `Safety` are failures. So a safety stop counts as a failure.
+- **Attempts that are not scored.** `System`, `Discarded`, `UNSCORED`, no verdict, and any word outside this list. These are the platform's words for a fault of the rig or the platform, an attempt that the operator discarded, and an attempt that nobody scored. Such an attempt does not count.
+- **One exception.** If our own server failed during an attempt that is not scored, the attempt counts as a failure. The preparer (section 9) decides this from our server log, writes down what the log shows and quotes the line of the log that shows the failure. If we do not have the log of an attempt, the exception is not used for it. An attempt whose folder holds no statics takes no exception.
+- **Which attempt counts.** The first attempt of a scheduled episode, in order of start time, that is scored or falls under the exception. Later attempts do not count.
+- **Missing.** An episode is missing only if none of its attempts counts.
+- **No reviews.** The platform lets a team ask for a review of a score. We ask for none before the analysis is published. A score that the platform changes on its own before the manifest is frozen is in the download and counts.
+
+**Inventory and manifest.** These rules are applied by `blind_coding.py`, not by hand.
+
+- `manifest` writes an inventory of every downloaded attempt as the download holds it: task, endpoint name, verdict and where it was read from, start time, episode id, clutter set, camera side and the operator's notes. It records the inventory's SHA-256. We publish that hash in a commit right after the download.
+- An episode folder that holds no statics is listed in the inventory with the verdict source "no statics". It can never count, also when an edit in the folder names a task and an endpoint, and the Filing record gives the number of such folders. Such a folder is set aside before the attempts of an episode are ordered and before names are checked against the plan; if an edit names its episode, it is still included in that episode's number of attempts. One of our four earlier downloads from this rig holds one.
+- The script stops, and no inventory is written, if the download holds an episode folder without metadata, an episode id that is not 32 lowercase hexadecimal characters, an id twice, a start time that is not a positive number, an edit other than a change of statics, a record that names a key twice, an endpoint name of the plan under another task, or an attempt of a study task under a name that is not in the plan. We then ask the platform and make a new download.
+- It then writes the manifest: the inventory plus, for each attempt, whether it counts, its primary outcome and the reason, all filled by the rules above. The exception is entered with `override`, which needs the attempt's id, a note, the server log and a line quoted from that log that shows the failure. The script checks only that the log holds the quoted text; whether the line shows a failure of our server is the preparer's judgement, open to a reader. A copy of the log is kept with its SHA-256 in a list of exceptions. The list, with the notes and the quoted lines, is published with the manifest, and the logs are published after grading. If a log holds a credential or an address, we publish it with those lines replaced and say which; the recorded SHA-256 is that of the unchanged log. Which attempt counts depends only on which exceptions are entered, not on the order of entry. An exception for a later attempt is refused once an earlier attempt of the episode counts.
+- `check`, `code`, `regrade` and `merge` stop unless the inventory has its recorded hash, the statics and metadata of the download still give that inventory, every exception has its log, and the manifest is exactly what the rules give for the inventory and the exceptions. A manifest with a row removed or changed by hand is refused.
+- We take the creation time that the download records for an episode as its start time. We have not confirmed this reading with the platform. If an episode has several attempts and the download does not order them (a missing or repeated time), none of them counts and the episode is missing.
+- `code` freezes the manifest and the exceptions, and writes the table of outcomes and a list with the SHA-256 of every source video. `regrade` stops unless the source videos of every drawn episode are exactly those in that list (no camera missing or added, every hash the same), and it uses the crop of `code`. `merge` checks the same for every coded episode.
+- **Last download before the freeze.** The scripts compare only the download on our disk with its inventory. They cannot see a change on the platform that we have not downloaded. So immediately before `code` freezes the manifest, we download the run again into a new folder and run `manifest` on it in a new private folder.
+  - If the new inventory has the same SHA-256 as the published one, the first download is used.
+  - If it differs, the new download replaces the first. We publish the new inventory's hash with the reason in Deviations, enter any exception again, and keep the first inventory for publication.
+  - The time of this last download is the cutoff. We record it in the Filing record, and we take up no change that the platform makes after it; the analysis uses the frozen records.
+- We publish in a commit before the key is opened: the SHA-256 of the inventory, the manifest, the table of outcomes, the two keys and the freeze record. The files themselves follow after grading, with the list of source-video hashes. `analyse` takes the hashes of the table and of the keys, and stops if the table it is given differs from the frozen one in anything but the grades. It does not take the hashes of the inventory, the manifest or the freeze record; a reader checks those against the published files.
+- The freeze record is a file on the preparer's machine and could be altered there. What holds us to it are the published hashes.
+
+**Step score (secondary).** The highest step reached, from 0 to 4. The target object is the sponge, the marker or the spoon; the receptacle is the bowl or the mug.
+
+1. Any part of the gripper touches the target object.
+2. The target object is held: it moves with the closed gripper.
+3. The target object is lifted: while held, it touches nothing but the gripper.
+4. At the end of the episode the target object rests in the receptacle and the gripper does not hold it:
+   - the sponge lies on the inner surface of the bowl, not only on the rim;
+   - the marker or spoon has its lower end inside the mug.
+
+How steps are scored:
+
+- Steps 1 to 3 count if they happen at any time. Step 4 is judged on the end state and counts even if steps 2 and 3 were not seen.
+- An episode in which the gripper never touches the target object scores 0, unless step 4 holds.
+- When a grader is unsure between two steps, the lower step is scored.
+
+**Grading procedure**, in this order:
+
+1. The preparer looks at the first, middle and last frame of every camera of every counted episode (`blind_coding.py contact`). If a camera shows a clock, a name or any other overlay, a crop that removes it is applied to that camera in all episodes of both gradings. The Filing record notes what was found. In an episode of our run of 7 December on this rig, the three cameras showed no overlay.
+2. The coding script (`blind_coding.py code`) gives each counted episode that has a video a random code and writes its videos (wrist and two exterior cameras) under that code.
+   - Every video is decoded and encoded again. The script checks that the new file holds one video stream and no metadata tag other than the encoder's own, and that it does not contain the episode's id or path.
+   - The episodes are processed in a random order of their own, so the order in which the folders were made says nothing about the schedule.
+   - The code-to-episode key, the inventory, the manifest and the table of outcomes go to a private folder that the grader does not open. The script prints counts and hashes only. If the video step fails, the details go to a private log.
+   - A counted episode without any video keeps its primary outcome and gets no step score.
+3. The grader gets only the folder of coded videos and the blank score sheet, grades every coded episode in the random order of the sheet, and commits all grades. The grader has not seen the platform's verdicts or the manifest.
+4. The script issues fresh-coded copies of 18 episodes, drawn by `prereg_analysis.py regrade` from the coded episodes with a fixed seed (all of them if fewer than 18 were coded). The codes differ from all codes of the first pass. The grader grades them again a week later, still blind, and commits these grades.
+5. Only then is the key opened and the episode table filled in. The script needs the score sheets of both gradings. It refuses a sheet with a missing, repeated or out-of-range grade, or whose codes, order or tasks are not those issued, row by row. Before it prints any result, the analysis refuses a table in which a coded episode has no first grade, whose second grades are not exactly the drawn episodes, or whose grades are not those of the two score sheets it is given, placed by the keys. It checks each sheet against its key row by row (codes, order, tasks, a step from 0 to 4), and that the key names each coded episode once under the table's name. That the sheets it is given are the committed ones is for a reader to check against the commits of step 3 and of the second grading.
+
+Limits of the grading:
+
+- The grader sees the videos, and so can often see whether an episode succeeded. The step score is blind to the arm and to the platform's verdict, not to what happened.
+- The second grading is by the same grader. It measures how repeatable that grader's scores are, and the grader may remember episodes. It is not a check by an independent grader.
+- The videos of our earlier downloads play faster than real time: an episode that ran to the 90 s limit holds 2,700 frames and plays in 27 s. The grader may slow them down.
+
+**Time to success.** See E2 in section 2. Failures are censored at 90 s.
+
+## 5. Analysis
+
+All analysis is done by `prereg_analysis.py` (sha256 `0044aafb5357e1834b535582b582be9b92e0e9741e6192eed2b40dd15927eaad` at registration), run with Python 3.12, standard library only. The manifest and the coding are done by `blind_coding.py` (sha256 `d838d22ca4eb00b0fc760ace165a55d70145058dc389df4f68929c0601d58470`), and the assignment and plan files by `make_blind_plan.py` (sha256 `d3d734af3c469651ca90b912739b5405d27b0608032b2d77f85b217df20d503b`).
+
+- **Fixed seeds.** The bootstrap and the draw of the re-graded episodes use a fixed seed, so the same table always gives the same output. The assignment of arms to names, the codes and the order of the score sheet use the operating system's random numbers and are not reproducible; they are fixed by the hashes of section 3 and by the keys.
+- **Input checks.** `analyse` stops, before it prints any result, unless all of these hold:
+  - the platform's answer has the canonical SHA-256 given on the command line (the one in the Filing record);
+  - the plan has the registered shape: the Franka rig, the three tasks, ten entries each, three endpoints of one episode each, the registered names, every entry's order a permutation of its own names; the 90 s limit, the production preset, the nominal start pose, the DROID vantage and 4 to 8 clutter objects, with no other limit or preset on an endpoint. The camera side and the clutter set of each task are reported, not checked (section 3);
+  - the assignment gives the first hash of section 3 and gives every block each arm once;
+  - the plan file as filed has the second hash of section 3, and every name's image in it is the image of its arm;
+  - the episode table has exactly one row per scheduled episode, with the plan's name in each place, no value out of range and no column twice;
+  - the episode table equals the table of outcomes frozen before grading (section 4) in everything but the grades;
+  - both gradings are complete: every coded episode has a first grade, and the episodes with a second grade are exactly the drawn ones;
+  - the grades in the table are those of the two score sheets it is given, placed by the two keys, and the keys have their published hashes (that the sheets are the committed ones is checked by a reader, section 4).
+
+  There is no way to run the analysis of round 1 without the registered assignment, the plan file, the frozen table of outcomes, the score sheets and the keys. For a second round the script checks the plan, the assignment, the plan file and a frozen table of outcomes in the same way, before any result of either round is printed; it has no step grading for a second round.
+- **Commands.**
+  - `template` prints the empty table.
+  - `analyse` runs everything below.
+  - `regrade` draws the episodes for the second grading. It needs no assignment, so it runs while the assignment is still closed.
+
+**Primary test.**
+
+- **Pairs.** For H1, each block in which both `mix` and `droid` have an outcome gives one pair.
+- **Test.** The two-sided exact sign test on the discordant pairs, which is the exact McNemar test, at alpha 0.05.
+- **Fixed sequence.** H2 uses the same test on `mix` and `polaris` and is tested only if H1 is rejected. When each test holds its level, this keeps the family-wise error rate of round 1 at or below 0.05.
+- **Conservative.** With 5 or fewer discordant pairs the test cannot reject at all. Six discordant pairs all won by one arm give p = 0.03125.
+
+**What the test assumes.**
+
+- **The null hypothesis it controls exactly** is the sharp one for the pair: exchanging `mix` and `droid` within blocks, in any combination of blocks, would change no result of any episode of the study. "Result" means an episode's outcome and what decides whether it has one: whether the episode runs, which attempt counts, and how it is judged. Effects on later episodes are included.
+- **The condition.** We assume that our assignment is independent, jointly, of the platform's orders and of everything else that shapes the results apart from the checkpoints themselves: the scenes, the operator, and the mechanisms that decide which episodes run, are observed, are scored and are stopped. Condition P of section 3 is the part of this about the orders. Drawing the assignment with a random number generator before filing supports the assumption. We cannot check how the platform uses the assignment afterwards, beyond running the image a name points to.
+- **Why the test is exact then.** Given the platform's orders, the slots in which `polaris` runs and everything else, the two possible placements of `mix` and `droid` in a block are equally likely, independently between blocks. Under the sharp null the results of all slots are the same for every placement. So the set of discordant pairs is fixed, and each of them is won by `mix` with probability one half, independently of the others. Given the number of discordant pairs, the number won by `mix` is therefore binomial with probability one half. The argument does not need the outcomes of different blocks to be independent of each other.
+- **The other comparisons.** The same holds for H2, with `mix` and `polaris`, and for S1, with `polaris` and `droid`.
+- **Sufficient, not necessary.** Our uniform, independent permutations are sufficient for this argument. Other ways of assigning could also give it.
+- **What it does not cover.** The sharp null is stronger than "equal success rates". Equal rates pooled over three different tasks do not make each discordant pair a fair coin: one task could favour `mix` and another `droid`, and the two could cancel in the pooled rate. The test would also hold its level under a model in which blocks are independent and, in every block, the two directions of discordance are equally likely. We do not claim that this model holds.
+- **How we therefore read a rejection.** A rejection of H1 is evidence against this sharp null, given the condition and with the test's error rate. The arm that won more discordant pairs is reported as ahead; that is a description of the observed direction. Neither establishes the sign or the size of an average effect. The effect sizes below describe the differences seen in these episodes. A rejection could also come from carryover between episodes or from a judge who can tell the arms apart (section 3). Either violates the sharp null if exchanging the arms would then change a recorded result, without being a difference in the checkpoints' own performance.
+
+**Effect sizes.**
+
+- **Mean paired difference.** The mean, over the blocks in which both arms have an outcome, of the difference in success (1, 0 or −1), each block with equal weight. With no missing episode each task has weight one third. With missing episodes a task's weight is its share of the available pairs, and the output gives the number of pairs by task. It comes with a 95% percentile bootstrap interval (10,000 draws; blocks resampled within task).
+  - This interval is descriptive and can disagree with the test near the boundary.
+  - The exact test decides.
+- **Discordant share.** The share of discordant pairs won by `mix`, with its exact (Clopper-Pearson) 95% interval, printed to four decimals.
+  - The interval excludes one half exactly when the test rejects. The script's self-test checks this for every case up to 45 discordant pairs.
+  - It covers a probability with at least 95% when, given the number of discordant pairs, the number won by `mix` is binomial with that probability. Independent discordant pairs with one common probability are sufficient for that. The randomisation argument gives the binomial distribution at one half only, so away from one half we report the interval as a description.
+  - With no discordant pair the share is not defined and is reported so.
+
+**Secondary analyses.**
+
+- **Step score.** The same pairs on the step score, with an exact two-sided sign-flip test of the summed differences. It is exact under the corresponding sharp null for the grades, given the same condition on the assignment as the primary test, with the same two conditions: exchanging the two arms would change no episode's recorded grade, and not whether an episode is graded. Exchanging the two arms in a block then flips the sign of the block's difference. Only blocks in which both episodes have a grade contribute. It is not a test of equal mean scores in general.
+- **Conditional logistic model.** logit P(success) = arm effect + block offset, with `droid` as reference.
+  - The block offsets are removed by conditioning on each block's number of successes. So only blocks with at least two episodes and mixed outcomes contribute.
+  - It follows the additive log-odds idea of the PhAIL paper (arXiv 2612.16633), with our block in place of its session. That paper fits a regularised additive model; the conditional fit is our adaptation.
+  - A second fit adds slot position with one effect for all tasks. A third fit adds a slot effect for each task. With 30 blocks the third fit may not be estimable.
+  - Wald 95% intervals are approximate.
+  - A fit that does not converge, has a singular information matrix, or in which one arm always wins (separation) is reported as not estimable.
+- **Grading checks.** The number of episodes where step 4 and the primary outcome disagree, and agreement between the first and second grade on the re-graded episodes (exact agreement and linearly weighted kappa).
+- **Run order.** The episode table holds, for each counted attempt, its position among all recorded attempts of its task by start time, and the number of attempts of its scheduled episode.
+  - A block "ran as planned" if each of its three episodes has an outcome from its only attempt, and those three attempts are consecutive among all recorded attempts of the task, in the planned slot order.
+  - The output gives the number of blocks that ran as planned and the number of scheduled episodes with more than one attempt.
+  - If some block did not run as planned, the fixed sequence is repeated on the blocks that did, as a sensitivity analysis. H2 is shown there only if H1 was rejected both in the primary analysis and there.
+  - A sensitivity result is never the basis of a claim of section 2 and never decides about a second round.
+  - If the download does not order the attempts of a task that has a judged episode, the output says that the check was not run. A task without a judged episode has no block that ran as planned.
+- **Missing episodes.** Missing episodes are listed. A missing episode removes only the pairs and model terms that need it; the other episodes of its block stay in.
+  - If no block has an outcome for both `mix` and `droid`, H1 is reported as not estimable, H2 is not tested, and no second round follows.
+  - If H1 is rejected and no block has an outcome for both `mix` and `polaris`, H2 is reported as not estimable and no second round follows.
+
+## 6. Power, and how we will read the result
+
+Exact power of the primary test at alpha 0.05, from `prereg_analysis.py power`. The rows assume independent blocks, within a block independent outcomes of the two arms, and for each arm one success probability in every block.
+
+| Gap in success rate | 30 pairs (this study) | 45 pairs (a second round) |
+|---|---|---|
+| 14 points (57% vs 43%) | 0.13 | 0.19 |
+| 20 points (60% vs 40%) | 0.25 | 0.38 |
+| 30 points (65% vs 35%) | 0.55 | 0.75 |
+| 36 points (68% vs 32%) | 0.73 | 0.90 |
+
+Correlation within a block can move the power either way, because it changes the number of discordant pairs. An example at the simulator's rates for `mix` and `polaris` with 30 pairs: 0.067 with independent outcomes, and 0.045 with the largest possible positive association.
+
+At the simulator's mean success rates (19.4%, 24.7%, 33.5%), with independent outcomes, H1 would be rejected with probability 0.15, and H1 and H2 together with probability 0.03. These figures hold under the same assumptions as the table; a gap of that size in the pooled rates alone does not fix the probability of a rejection. If the real success probabilities are like the simulator's rates and those assumptions hold, this study will very likely not reject H1, and H2 will very likely not be tested. Therefore:
+
+- We call a result that does not reject H1 inconclusive and report its intervals. We never describe it as evidence of no difference or of equivalence. H2 is then untested, and we say so; we do not say that it failed.
+- Our claims are limited to the table in section 2.
+- We report the result whichever way it comes out, and we state this power in the paper.
+
+## 7. Second round
+
+Round 1 is the confirmatory study. A second round runs only if the platform grants the credits, and only under these rules:
+
+| Round 1 result | Round 2 |
+|---|---|
+| H1 not rejected | `mix` against `droid` only; primary hypothesis H1 |
+| H1 rejected in either direction, H2 not rejected | `mix` against `polaris` only; primary hypothesis H2 |
+| H1 and H2 both rejected, in any direction | no second round |
+| H1 or H2 not estimable (section 5) | no second round |
+
+**Set-up.**
+
+- A second round keeps the three tasks, the 90 s limit and the production preset, and uses scene seed `chans-study-2`.
+- It runs 15 blocks of two per task (90 episodes). The script refuses a round-2 plan of any other shape.
+- It is laid out and blinded like round 1: one task entry per block, a name of its own for every endpoint, and the two arms assigned to each block's two names at random by us.
+- At registration `make_blind_plan.py` and `blind_coding.py` handle round 1 only. `prereg_analysis.py` already checks a round-2 plan, assignment, plan file and frozen table of outcomes; it has no step grading for round 2. Before a second round's assignment is drawn, the scripts are extended to its shape, and their new hashes go into Deviations. A second round has a step score only if that extension includes it.
+- Before it is filed, Deviations gets the salted hash of its assignment and the SHA-256 of its plan file with the account id replaced. After it is filed, the Filing record gets the canonical SHA-256 of the platform's answer. Its inventory, manifest and table of outcomes are frozen and their hashes published as in round 1. `analyse` takes four of these hashes (the assignment's, the plan file's, the platform answer's and the table of outcomes'), checks them against the files it is given, checks every name's image against its arm, and prints them. The hashes of the inventory and the manifest are checked by a reader against the published files, not by `analyse`.
+
+**Analysis.**
+
+- It is analysed on its own with the same test at alpha 0.05. `analyse` derives the round-2 hypothesis from the round-1 rows and stops if the round-2 arms do not match it.
+- Analyses that pool the two rounds are descriptive only, because round 2 runs only after certain round-1 results.
+
+**Error rate across rounds.** A hypothesis can be tested once in each round. If each round's test holds its level of 0.05 and the rounds are independent, the chance of at least one false rejection of that hypothesis over both rounds is at most 1 − 0.95² ≈ 0.0975. This is a bound for one hypothesis across rounds. It is separate from the family-wise rate of round 1. A hypothesis rejected only in round 2 will be reported with this bound.
+
+## 8. What we will publish
+
+- The episode table and the full output of `prereg_analysis.py`.
+- The coded step grades and, once grading is finished: the keys, the inventory, the manifest, the list of exceptions with their server logs (section 4), the list of source-video hashes, the freeze record, the assignment with its salt, and the plan file of section 3 with its image references.
+- Video clips or frames only with any person cut out or blurred, and only as the platform's terms allow.
+- The results in our open write-up and in a short paper, whichever way they come out.
+
+Until grading is finished, the private plan files, the assignment, the keys, the inventory, the manifest and the preparation log stay out of the repository, including its history.
+
+## 9. Tools and roles
+
+- **Author and grader.** Chanseok Kang makes the decisions in this plan and grades the videos. The author does not open the private folder, which holds the assignment, the private plan files, the inventory, the manifest, the keys and the table of outcomes, before the key is opened. The author sees the grader's folders, and the counts and hashes that the scripts print.
+- **Preparer.** Claude Code (Anthropic), run by the author, wrote this plan and the scripts under the author's direction. It ran the draw of the assignment on 21 December 2026 and printed only its hashes. It will run the filing, the download, the inventory, the manifest and the coding.
+  - The only judgement it makes about an episode is the exception of section 4, from our server log, with a note and a kept copy of the log.
+  - It can read the private folder. It has not displayed the assignment, and it does not open the assignment or the private plan files between the filing and the freezing of the manifest.
+  - It does not show the author the assignment, a verdict of an episode, or any table by arm before the key is opened.
+- **Review.** The draft of 19 December was reviewed by a separate Claude agent. Four drafts of 21 December were reviewed by a model of another vendor (OpenAI, through Codex); the changes that followed are listed in section 1.
+- **Self-tests.** `prereg_analysis.py selftest` checks the statistics against known values and checks that invalid plans, assignments and tables are refused. `blind_coding.py selftest` runs the inventory, the manifest and the coding on made-up downloads, checks that changed manifests, inventories and downloads are refused, that incomplete downloads are refused or, for a folder without statics, listed as unable to count, and, where PyAV is installed, passes a tagged video through the real video step. On 21 December 2026 we also passed the three camera videos of one episode of an earlier run on this rig through the video step: the frame counts were unchanged and no metadata tag was left but the encoder's own.
+
+## Appendix A. The plan's entries, and the order in the read-only resolve
+
+Entry k of a task holds the names `<letter><k>-1`, `-2` and `-3` (section 3). The table gives, for each block, the order in which the read-only resolve of 21 December 2026 ran the three names, by their last digit (`study_plan.prefiling.resolved.json`). It is a record of that resolve only. The order of the study is the one in the platform's answer to the filing (section 3), and it goes into the Filing record.
+
+| Block | sponge-in-bowl | marker-in-mug | put-spoon-in-mug |
+|---|---|---|---|
+| 1 | 2, 3, 1 | 3, 1, 2 | 3, 1, 2 |
+| 2 | 2, 1, 3 | 3, 1, 2 | 2, 3, 1 |
+| 3 | 3, 2, 1 | 2, 3, 1 | 2, 1, 3 |
+| 4 | 2, 1, 3 | 3, 1, 2 | 3, 1, 2 |
+| 5 | 2, 1, 3 | 1, 2, 3 | 1, 3, 2 |
+| 6 | 3, 1, 2 | 1, 3, 2 | 1, 2, 3 |
+| 7 | 3, 2, 1 | 2, 1, 3 | 2, 3, 1 |
+| 8 | 2, 3, 1 | 3, 2, 1 | 1, 2, 3 |
+| 9 | 2, 3, 1 | 1, 2, 3 | 1, 3, 2 |
+| 10 | 3, 1, 2 | 1, 2, 3 | 2, 3, 1 |
+
+Which arm a name stands for is not public before grading, so this table says nothing about the order of the arms.
+
+## Filing record
+
+Nothing filed yet.
+
+## Deviations
+
+None yet.
