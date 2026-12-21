@@ -470,6 +470,28 @@ Which arm a name stands for is not public before grading, so this table says not
 - **Exceptions.** None entered.
 - **What has been shown.** The script printed only the line above. No verdict has been displayed, and the assignment and the private plan files have not been opened since the filing.
 
+### Round 1, the last download and the freeze, 21 December 2026 (22 December in Korea)
+
+- **Last download before the freeze.** Started at 2026-12-21T20:36:18Z and ended at 2026-12-21T21:19:12Z, with the same client, into a new folder: 4,530 files. This is the cutoff. We take up no change that the platform makes after it. A change that the platform made while this download ran may or may not be in it.
+- **Its inventory.** `blind_coding.py manifest`, run on the last download in a new private folder, printed the same line as for the first download, with the same inventory SHA-256, `02a9b4ba9b00cd5801f87a5fd9f766c7adf5bbb7abe8e95ed499999b58b5e731`. So the first download is used, as registered.
+- **What differs between the two downloads.** Nothing that the inventory holds. We compared the two folders file by file (this comparison is not a registered step).
+  - No file of the first download is missing in the last. Of the 4,512 files that both hold, 4,505 have the same SHA-256. The 7 others are `links.md` and the `edits.jsonl` of 6 episode folders.
+  - The last download holds 18 files more: `data_annotation.delivered.parquet`, `data_annotation.state.parquet` and `data_annotation.timing.json` in each of those 6 episode folders.
+  - In each of those 6 folders `edits.jsonl` keeps the lines of the first download and has two more. The 12 new lines are changes of statics. Together they set `data_annotation.label` six times and `eval.final_label` six times, and nothing else.
+  - So the platform was annotating episodes while we downloaded: 3 episode folders held annotation files in the first download and 9 in the last. The 6 newly annotated episodes have the same verdict, read from the same place, in both inventories.
+  - A label that the platform sets after the cutoff is not taken up; the analysis uses the frozen records.
+- **Where the verdicts were read from.** `eval.final_label` for all 90 attempts.
+- **Freeze.** `blind_coding.py code` (sha256 `d838d22ca4eb00b0fc760ace165a55d70145058dc389df4f68929c0601d58470`, unchanged) ran on the first download from 2026-12-21T21:19:12Z to 2026-12-21T22:36:57Z, with no crop and no exception, and printed one line. We give it here with the path of the grader's folder left out: "coded 90 episodes into [the grader's folder]; scheduled episodes with an outcome 90, missing 0, with an outcome but no video 0; the key and the table are in the private folder. To publish before the key is opened: inventory sha256 02a9b4ba9b00cd5801f87a5fd9f766c7adf5bbb7abe8e95ed499999b58b5e731, manifest sha256 8d195cfda1a72d973fdc50420963bd5c0ce6fb915aea8178d4351eb513cf1640, table of outcomes sha256 1ade5839e68aa060fd2f14e8ff1937a94af11a157b84d81d11b7ec114977b401, key sha256 20c725c52ae915cb6b5c9cca12b9dd048b2579c2703f46185ee69f19fac2bdcc, freeze record sha256 09b8b5cfa26c565d27d2513d467b44092ff90be07863527faee705aa46fc9b46".
+- **Hashes published before the key is opened.**
+  - Inventory: `02a9b4ba9b00cd5801f87a5fd9f766c7adf5bbb7abe8e95ed499999b58b5e731`
+  - Manifest: `8d195cfda1a72d973fdc50420963bd5c0ce6fb915aea8178d4351eb513cf1640`
+  - Table of outcomes: `1ade5839e68aa060fd2f14e8ff1937a94af11a157b84d81d11b7ec114977b401`
+  - Key of the first grading: `20c725c52ae915cb6b5c9cca12b9dd048b2579c2703f46185ee69f19fac2bdcc`
+  - Freeze record: `09b8b5cfa26c565d27d2513d467b44092ff90be07863527faee705aa46fc9b46`
+  - The key of the second grading does not exist yet. `regrade` writes it and adds its hash to the freeze record, so the freeze record then has a new hash. We publish both in a commit when `regrade` has run, before the key is opened.
+- **The grader's folder.** 90 coded folders, each with the three videos (270 videos), and a blank score sheet of 90 rows, 30 per task. The blank score sheet has sha256 `1ee7efef0f41630d535a289d12470093c558e7e81e9ba1c3535816577b9ea4b8`.
+- **What has been shown.** The scripts printed only the lines above. No verdict and no table by arm has been displayed. The assignment and the private plan files have not been opened since the filing. The grader has been given the grader's folder and nothing from the private folder.
+
 ## Deviations
 
 ### 22 December 2026, before filing: a plan that the platform ends after a failed start
