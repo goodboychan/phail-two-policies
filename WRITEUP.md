@@ -545,8 +545,9 @@ on the ten tasks of the November check with a 90-second limit. 7 of 10 and 29 of
 **What the finale cannot tell.** It ran one configuration, so it cannot say whether the weight mix, chosen on
 RoboLab (section 4.2), helped or hurt on the real arm. We have planned a test that can: the three pi0.5 checkpoints
 of section 4.2 (stock, PolaRiS and the mix) on the organisers' Franka, 10 episodes each on three tasks, every block
-of three running each checkpoint once in an order the platform draws. We will pre-register it before the first
-episode, and it runs when platform credits for it are available. Its limit is 90 seconds per episode; our longest
+of three running each checkpoint once. We assign the checkpoints to the three places of a block at random, and the
+platform draws the order in which the places run. We pre-registered the test on 21 December 2026, before its first
+episode ([study/PREREGISTRATION.md](study/PREREGISTRATION.md)). Its limit is 90 seconds per episode; our longest
 finale success took 84.
 
 ## 7. Measuring small effects
