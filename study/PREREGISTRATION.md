@@ -515,6 +515,42 @@ This is the addition of the Deviations entry of 22 December 2026. It is not a re
 - **Questions to the preparer.** Before or during the grading the grader asked the preparer two questions about the rubric. To the first, the preparer gave the step text and the scoring rules of section 4 in Korean. To the second, whether an object that was picked up and moved but did not reach the receptacle scores 2 or 3, the preparer answered from section 4: 3 if at some time the held object touched nothing but the gripper, 2 if it never left the table, and the lower step if unsure. The preparer had not read a grade or a note of a model, or a verdict, when answering.
 - **What has been shown.** The preparer checked the filled score sheet and the log by counts and hashes and has not read the grades or the notes. The preparer has shown the grader no grade and no note of a model. The key has not been opened, and the assignment and the private plan files have not been opened since the filing.
 
+### Round 1, the copies for the second grading, 22 December 2026
+
+- **Order.** The first grading was committed first (commit `a4ce0d38a3da03ae28d72ae9e192af7e6a908445`). The copies for the second grading were made after it.
+- **Script.** `blind_coding.py regrade` (sha256 `d838d22ca4eb00b0fc760ace165a55d70145058dc389df4f68929c0601d58470`, unchanged; `prereg_analysis.py` sha256 `0044aafb5357e1834b535582b582be9b92e0e9741e6192eed2b40dd15927eaad`, unchanged) ran on the frozen private folder from 2026-12-22T09:53:58Z to 2026-12-22T10:09:12Z and printed one line. We quote it with the path of the grader's folder left out:
+
+  > coded 18 episodes for the second grading into [the grader's folder]; to publish before the key is opened: second key sha256 33193af03a45aa98ef3402e6b77866c3805c34f2b6b37d06b6322edbe37103bd, freeze record sha256 8f32d54c28a23ee3922ed21e642c9166fa193a01f5f73da28f9e0e37e09d589d
+
+- **Hashes.** The key of the second grading has sha256 `33193af03a45aa98ef3402e6b77866c3805c34f2b6b37d06b6322edbe37103bd`. The freeze record now names this key too, and has sha256 `8f32d54c28a23ee3922ed21e642c9166fa193a01f5f73da28f9e0e37e09d589d` (before: `09b8b5cfa26c565d27d2513d467b44092ff90be07863527faee705aa46fc9b46`). The key of the first grading, the table of outcomes and the manifest have the hashes of the freeze.
+- **The grader's folder of the second grading.** 18 coded folders, each with the three videos (54 videos), and a blank score sheet of 18 rows, 6 per task, with sha256 `0e2dc38ad768f3e42e79ed528bbf5729cd5ce218a39d1af7fe41fb53907c0c5e`. No code in it is a code of the first grading.
+- **When it is graded.** A week after the first grading: on or after 29 December 2026.
+- **What has been shown.** The script printed only the line above. The keys have not been opened. No verdict and no table by arm has been displayed, and the assignment and the private plan files have not been opened since the filing.
+
+### Round 1, step grading of the second-grading copies by language models, 22 December 2026
+
+This belongs to the addition of the Deviations entry of 22 December 2026. It is not a registered step.
+
+- **Script and input.** `agent_grading.py` with sha256 `56fae19a224a789779837b119c7c4cf9a0ccb805e9e06e4d4225f170472d335b`, unchanged, on the grader's folder of the second grading and its blank score sheet (sha256 `0e2dc38ad768f3e42e79ed528bbf5729cd5ce218a39d1af7fe41fb53907c0c5e`).
+- **Frames.** Made from 2026-12-22T10:10:41Z to 2026-12-22T10:11:21Z: 150 images for the 18 coded folders.
+- **Requests.** All four models ran at the same time, from 2026-12-22T10:11:21Z. Each asked the 18 episodes once. Every request gave an answer that counts at the first try, so no request was repeated and no episode is without a grade.
+- **Score sheets.** Each has the 18 rows of the blank score sheet, in its order, with a step in every row.
+  - `gpt-6.2-sol`, ended 10:12:00Z: sha256 `2595116547ea2e5a26ddef861f6894afc8e578b172e41b50f188a96f556697ec`
+  - `claude-sonnet-5-5`, ended 10:12:26Z: sha256 `81cbedf4c89c3ad14d73b709298eec7f844b5937cbe0dd8bc57571f817ac8a92`
+  - `gemini-4-neon`, ended 10:12:25Z: sha256 `95fdf1407d0f949bbb5043cc22406241f0b46692bf4cdf8bc917456c045fa69d`
+  - `gemini-robotics-er-2-preview`, ended 10:12:05Z: sha256 `2849281caa814d8f9672fc9eff703b147a681ef20844b7966dda95d8b5d44b94`
+- **Models that answered.** As in the first run: the Gemini API named `gemini-4-neon` and `gemini-robotics-er-2-preview` as the model version of every answer, and Claude Code named `claude-sonnet-5-5` as the only model of every run. Codex CLI was called with `gpt-6.2-sol`; our log holds no model name from its answers.
+- **What has been shown.** The script printed the counts and hashes above. The preparer checked the logs by counts (requests, images, exit codes, the number of different steps a model used, notes that match words for missing images, of which there were none). No grade and no note of a model has been shown to the human grader, who has not yet graded the second-grading copies.
+
+### Round 1, the script for the model-grading numbers, 22 December 2026
+
+This belongs to the addition of the Deviations entry of 22 December 2026. It is not a registered analysis.
+
+- **Script.** `study/agent_agreement.py`, with sha256 `b4bd6ff1fb98b486cda25479a184c7cfc2dd46628c1dcc03129ecf330d60a25c`. It is published here before the key is opened, as the Deviations entry says. It runs after `blind_coding.py merge`, on the merged episode table. Before it prints anything it runs the checks of `prereg_analysis.py` on its inputs: the plan against its hash, the assignment against its commitment, the table against the table of outcomes frozen before grading, the human grader's score sheets against the table and the keys, and both gradings complete. A model's grades are placed by the key of the grading, as the human grader's are.
+- **What it prints.** The numbers named in the Deviations entry, for each model, with `gemini-robotics-er-2-preview` under its own heading. Beside Cohen's kappa with quadratic weights it prints kappa with linear weights, the weights of the registered repeatability check.
+- **A choice made before any grade was read.** The step-score comparisons with a model's grades are computed for the pairs for which the registered analysis prints a step score: mix against droid and polaris against droid always, mix against polaris only if the registered test of H1 rejects. They are computed by the registered `compare` on a table that holds the model's grades in place of the human grader's.
+- **How it was written and checked.** The preparer wrote it without having read a grade or a note of a model or of the human grader, or a verdict. It has been run only on made-up data (its `selftest`). An outside model (`gpt-6.3-astra` through Codex CLI) reviewed it twice, with the registered script and the Deviations entry and nothing else. The first review found that the tables of the two repeat gradings were not printed and that the table was not checked against the frozen table of outcomes. Both were fixed, and the second review found no defect.
+
 ## Deviations
 
 ### 22 December 2026, before filing: a plan that the platform ends after a failed start
