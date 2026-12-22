@@ -625,3 +625,54 @@ The script for these numbers is added, with its hash, before the key is opened.
 - A model's answer can differ from run to run. We run each model once.
 - The model names are those served on the day of the run. A vendor can change or withdraw a model, the preview model above all.
 - Five trial episodes cannot show how well the models grade.
+
+### 22 December 2026, after the first grading and before the key is opened: the three images are run again in the simulator (an addition)
+
+This entry adds a measurement that is not registered. It changes no registered outcome, test or procedure, and no claim of section 2.
+
+**Why.** S4 sets the order of the arms on the real arm beside the simulator order of section 1. That order comes from runs made under mixed settings, and the weight 0.25 was chosen on one of them. We add one new run of each arm, all three made the same way from the study's images and declared here before any of them is started.
+
+**State when this entry was written.** The real-arm run has finished and the manifest is frozen. The first grading is committed and the second is not yet done. The key has not been opened, no verdict and no table by arm has been displayed, and the assignment and the private plan files have not been opened since the filing. We know the simulator results of section 1. By our records, four of its runs were made from 5 to 7 December with the images of the three arms, after the weight was chosen: `droid` 44 and 54, `polaris` 61 and `mix` 74 of 240. Section 1 lists them among the runs with the study's serving code.
+
+**Runs.** Three runs on the machine that made the runs of section 1, in the order `droid`, `polaris`, `mix`.
+
+- Image: the registered digest of the arm (section 1). The queue script checks the digest before it starts a run.
+- Size: the 40 tasks of section 1 with 6 episodes each, 240 episodes. The task names are in the analysis script.
+- Launcher: the one that made the runs of section 1 with the study's serving code. It starts the image, a RoboLab server with 6 clones of the scene, and 6 clients that each run the 40 tasks once. Its files are kept with the study: `chain_refn.sh` (sha256 `9869a5f5dc18d2e0051309cbb9f47465ebf88bd8dd76a1c3297b99cc0c4b05e8`), the entry script of its proxy (`d08bc9ffff6e8bc90f6c68358fc63d1cb77ffd37f6ab19a03f54025cc6b7cd9b`), the check `rl_done.py` (`2466cc8552f259a34146848356e4720a0dc9ee5cdc7586789275754f94a9a243`) and the task list (`aae76fd86afa54fdc35046e538cbdce27fde18a6f7771977578b2f3fc610d9ea`). The client is positronic 0.4.4.
+- Queue: `study/sim3_q.sh`, with sha256 `5bab728fe9531735ca8b123a68dd3d5f61ff385cf568980682d5fe33389fdd49`, published with this entry. It checks these four hashes and the image digest, starts the tries one after another, writes every try to its log before it starts and its verdict when it ends, and applies the rule below. Only one queue can run at a time.
+- Seeds: there are none to set. The RoboLab server has no seed option, and the policy draws its actions without a fixed seed. The episodes of two arms are therefore not paired one to one. The unit of the comparison is the task.
+
+**A run that counts.** Each arm gets at most two tries, and the queue script decides by two checks alone:
+
+- `rl_done.py` passes: each of the six clients holds exactly one episode of each of the 40 tasks and ended with exit code 0;
+- the six client folders hold 240 episode records, and all 240 have a success mark.
+
+The script writes a line to its log when it starts a try, and a line with its verdict when the try has ended and been checked. The log is the record: the arm's run is the first try whose end line says that it counts. A try that was started and has no such line has failed, whatever the reason: a check that failed, a try that was cut short, or a fault that kept the script from checking it or from writing the line. After a failed first try the script starts the second, in full and under a new name; no episode of the first try is used, and we report it. Every try has a time limit of 17 hours, set when it starts. We do not stop a try by hand, and only the queue script starts one. A try that anything cuts short, the time limit or a failure of the machine, has failed and is one of the two tries. If the queue itself ends early, through a failure of the machine or through its stop file (which ends it between two tries, if the machine is needed), we start the same script again; it reads its log and goes on with the tries that are left, so a try that was started is never made again, and a try whose end line says that it counts stays the arm's run. If both tries fail, the arm has no run. No try is made because of a score.
+
+**Analysis.** `study/sim_compare.py`, with sha256 `825ddc7155232f2ebe201d0bee7cb2b4f7860de4e40879fbb00c0868de64b16d`, published with this entry. It takes the run of each arm from the queue's log and prints nothing before the queue has ended. It reads the episode records again and refuses to report if a run that the queue counted has a missing, repeated or unknown task, an episode without a success mark, a record that names a key twice, or an episode record that is the same file as another; we would then report that refusal and no result. For a pair of arms and a task, the difference is the number of successes of the first arm minus that of the second, each out of 6.
+
+- Hs1, `mix` against `droid`: the exact two-sided sign test over the tasks whose difference is not zero, at 0.05.
+- Hs2, `mix` against `polaris`: the same test, made only if Hs1 is rejected. If it is not made, we report for this pair only the difference of the totals and the mean difference per task with its bootstrap interval: no count of tasks ahead or behind, no share and no p-value.
+- Ss1, `polaris` against `droid`: the same test, without correction.
+- A comparison with an arm that has no run is not estimable. If Hs1 is not estimable, Hs2 is not tested.
+- For each tested pair: the number of tasks ahead, behind and equal, the share of the unequal tasks won with its exact interval (not defined if no task is unequal), the difference of the totals, and the mean difference per task with a percentile bootstrap interval over tasks (10,000 resamples, the seed of section 5).
+- The order of the three totals, with equal totals shown as equal, and whether it is the order of section 1. The successes of each arm on SpoonInMugTask. The successes of each arm on every task.
+
+What the test assumes. It holds its error rate if, when the two checkpoints do not differ, each unequal task is as likely to fall to one arm as to the other, and the tasks fall independently of each other. The first holds if exchanging the two checkpoints changes nothing. The second we cannot check with one run per arm: something that acts on a whole run would move all its tasks together, and the test would count it as a difference between the checkpoints. A rejection therefore says that the two runs differ in more tasks one way than the other. "Ahead" means that an arm won more of the unequal tasks. It gives neither the sign nor the size of the difference of the totals, which we report beside it.
+
+**Beside the real arm.** After the key is opened we set these beside the registered results, as descriptions:
+
+- the order of the three totals of these runs beside the order of the pooled success rates on the real arm (S4 itself stays as registered, against the order of section 1);
+- for each pair whose two arms have a run, the sign of the difference of the totals in these runs beside the sign of the mean paired difference on the real arm. Both numbers are reported whether the pair is tested or not;
+- the successes of each arm on SpoonInMugTask beside those on `put-spoon-in-mug` (E1).
+
+We compute no measure of agreement between the simulator and the real arm, and make no test of it.
+
+**Order.** The runs are started after this entry is published. The preparer starts the queue. The runs are not blind to the arm and need not be: the simulator marks success itself. Their results go into the Filing record when the queue has ended.
+
+**Limits.**
+
+- One run per arm, so an arm and its run cannot be told apart (see "What the test assumes"). In section 1, runs of the same arm differ by up to 13 successes of 240.
+- The six episodes of a task in a run use six clones of one scene, stepped together in one process, so they may not be six independent tries. This is why the test counts tasks and not episodes. A rejection is about these 40 tasks in this setup.
+- The 40 simulator tasks are not the three tasks of the real arm. Only SpoonInMugTask has a counterpart among them. Whether the two orders agree is a single observation, and it does not show that the simulator predicts the real arm, or that it does not.
+- The runs are made after the real-arm run, by people who know the earlier simulator results. Declaring the runs, the rule for a run that counts and the tests here, before the first run starts, is the protection we have.
