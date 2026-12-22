@@ -1,0 +1,92 @@
+{"time": "2026-12-22T09:11:47Z", "order": 1, "code": "346d3faf", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:14:01Z", "order": 2, "code": "42944fa9", "step": "3", "note": "cup is falling down", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:14:35Z", "order": 3, "code": "b1eab371", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:14:53Z", "order": 4, "code": "cbb15da9", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:15:12Z", "order": 5, "code": "1363e194", "step": "0", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:15:38Z", "order": 5, "code": "1363e194", "step": "0", "note": "gripper holds marker, not spoon", "action": "change", "before": "0"}
+{"time": "2026-12-22T09:17:51Z", "order": 6, "code": "a4710220", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:18:03Z", "order": 7, "code": "0f85066d", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:18:14Z", "order": 8, "code": "384c6a78", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:18:41Z", "order": 9, "code": "2d80b65d", "step": "0", "note": "gripper holds marker, not spoon.", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:19:31Z", "order": 10, "code": "1bab4bc6", "step": "1", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:19:53Z", "order": 11, "code": "675493e5", "step": "1", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:20:09Z", "order": 12, "code": "ac28d3ee", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:20:21Z", "order": 13, "code": "88c0fbc2", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:20:54Z", "order": 14, "code": "1caf075e", "step": "0", "note": "gripper holds marker, not spoon", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:21:41Z", "order": 15, "code": "41e6aa7a", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:22:26Z", "order": 16, "code": "5777f082", "step": "2", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:22:43Z", "order": 17, "code": "c58c1bad", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:22:57Z", "order": 18, "code": "2c09c9ef", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:23:06Z", "order": 19, "code": "8912295d", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:23:40Z", "order": 20, "code": "19e8c0c6", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:24:29Z", "order": 21, "code": "60a26d00", "step": "3", "note": "firstly try with spoon, then marker.", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:24:51Z", "order": 22, "code": "befab05e", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:25:00Z", "order": 23, "code": "e18df0de", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:25:21Z", "order": 24, "code": "d1c5afeb", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:25:44Z", "order": 25, "code": "6c5563a4", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:26:15Z", "order": 26, "code": "9fe6f9ef", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:26:38Z", "order": 27, "code": "640e94be", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:26:51Z", "order": 27, "code": "640e94be", "step": "3", "note": "spoon is dropped under the table", "action": "change", "before": "3"}
+{"time": "2026-12-22T09:27:15Z", "order": 28, "code": "510c2120", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:27:56Z", "order": 29, "code": "bcfb08c4", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:28:48Z", "order": 30, "code": "3d2c1fc7", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:29:05Z", "order": 31, "code": "fbb3c464", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:29:39Z", "order": 32, "code": "0095ec66", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:29:56Z", "order": 33, "code": "870a2915", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:30:30Z", "order": 34, "code": "03999154", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:31:33Z", "order": 35, "code": "52a83d54", "step": "3", "note": "firstly hold spoon, then marker", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:32:04Z", "order": 36, "code": "1e08bd62", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:32:12Z", "order": 37, "code": "bd20d903", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:32:53Z", "order": 38, "code": "50943ff6", "step": "3", "note": "firstly hold spoon, then marker", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:33:23Z", "order": 39, "code": "b2a571c5", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:33:50Z", "order": 40, "code": "9bce069d", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:33:59Z", "order": 41, "code": "1a3cc17b", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:34:44Z", "order": 42, "code": "a9603cb4", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:34:54Z", "order": 43, "code": "c830b999", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:35:22Z", "order": 44, "code": "891ba2f3", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:35:29Z", "order": 45, "code": "48aa98b1", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:35:41Z", "order": 46, "code": "f3413e9b", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:36:09Z", "order": 47, "code": "bf6846dc", "step": "3", "note": "spoon is dropped under the table", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:36:56Z", "order": 48, "code": "3bb424dc", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:37:41Z", "order": 49, "code": "85ce58cc", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:37:51Z", "order": 50, "code": "a67141b9", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:38:21Z", "order": 51, "code": "09753d76", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:38:34Z", "order": 52, "code": "169460df", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:38:46Z", "order": 53, "code": "18b5e48f", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:38:55Z", "order": 54, "code": "e2963b76", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:39:40Z", "order": 55, "code": "726fc8da", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:40:08Z", "order": 56, "code": "9244673f", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:40:46Z", "order": 57, "code": "9c6958a0", "step": "3", "note": "firstly spoon, then marker", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:40:57Z", "order": 58, "code": "332c053f", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:41:22Z", "order": 59, "code": "1a9d68cb", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:41:37Z", "order": 60, "code": "c85b3a9f", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:41:47Z", "order": 61, "code": "98d7fbef", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:42:15Z", "order": 62, "code": "ee5581e6", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:42:29Z", "order": 63, "code": "7639cb4d", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:42:57Z", "order": 64, "code": "5a0cb781", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:43:09Z", "order": 65, "code": "5a9d8e13", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:43:25Z", "order": 66, "code": "3cb42a67", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:43:48Z", "order": 67, "code": "d0774e8a", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:44:02Z", "order": 68, "code": "de2ca1cb", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:44:17Z", "order": 69, "code": "f82c0f57", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:44:26Z", "order": 70, "code": "5b39e888", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:44:35Z", "order": 71, "code": "d5eaf703", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:44:56Z", "order": 72, "code": "12a9d71a", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:45:03Z", "order": 73, "code": "79db5120", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:45:24Z", "order": 74, "code": "1aede9ba", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:45:33Z", "order": 75, "code": "773fb54a", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:46:00Z", "order": 76, "code": "366d9afb", "step": "3", "note": "cup is dropped", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:46:07Z", "order": 77, "code": "6c96c6b1", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:46:17Z", "order": 78, "code": "e4de8e2a", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:46:50Z", "order": 79, "code": "9042861e", "step": "3", "note": "cup is falling down", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:47:05Z", "order": 80, "code": "13ff3b4b", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:47:16Z", "order": 81, "code": "c559acef", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:47:37Z", "order": 82, "code": "23c4904f", "step": "3", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:47:46Z", "order": 83, "code": "c20f9f3a", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:48:18Z", "order": 84, "code": "e9307d54", "step": "4", "note": "marker is not inside the mug", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:48:33Z", "order": 85, "code": "e7b2a57e", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:48:41Z", "order": 86, "code": "86ca97a4", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:49:00Z", "order": 87, "code": "122e2297", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:49:18Z", "order": 88, "code": "ffc80c40", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:49:36Z", "order": 89, "code": "9a5e6bae", "step": "4", "note": "", "action": "grade", "before": ""}
+{"time": "2026-12-22T09:49:46Z", "order": 90, "code": "41844886", "step": "4", "note": "", "action": "grade", "before": ""}
