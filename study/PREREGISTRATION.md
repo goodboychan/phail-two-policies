@@ -512,3 +512,57 @@ The condition does not depend on a result of an arm that ran. In every other cas
 ### 22 December 2026 in Korea (21 December, 15:39 UTC), at filing: the platform's record in place of its answer
 
 Section 3 says: "The order and the scene that count are the ones in the platform's answer to the first filing that it accepts and runs." Our client got no answer to the filing request within its 30 seconds, and the platform accepted the plan. We did not send the request again, because a second request could have filed the plan twice. The order and the scene that count are those of the platform's record of this submission, read 8 minutes after the request (Filing record). Nothing else changes.
+
+### 22 December 2026, after the freeze and before any grade is known: language models also grade the steps (an addition)
+
+This entry adds a measurement that is not registered. It changes no registered outcome, test or procedure. The registered step score stays the grade of the human grader (section 4), and the tests of section 5 are run on it as registered.
+
+**What is added.** Four language models grade the coded episodes of the first grading on the step rubric of section 4, each alone. We report how their grades agree with the human grader's. Everything that comes from these grades is reported as exploratory and labelled as not registered.
+
+**State when this entry was written.** The manifest is frozen (Filing record). The human grader has the grader's folder and has committed no grade. No model has been shown a frame of a study episode. The key has not been opened, and the assignment and the private plan files have not been opened since the filing.
+
+**Graders.** One request per episode, each request independent of all others, one run per model:
+
+- `gpt-6.2-sol` (OpenAI), through `codex exec` of Codex CLI 0.179.0, reasoning effort medium, read-only sandbox, with the images attached;
+- `claude-sonnet-5-5` (Anthropic), through Claude Code 2.1.353 in print mode, with the Read tool only, which it uses to open the images;
+- `gemini-4-neon` (Google), through the Gemini API (`v1beta`, `generateContent`), default settings;
+- `gemini-robotics-er-2-preview` (Google), in the same way. This is a preview model for robot scenes, and we report it apart from the three others.
+
+**What a model gets.** The task name of the score sheet, the target object and the receptacle of that task, the step rubric and the scoring rules of section 4 word for word, and still frames of the episode's three coded videos. It gets no episode id, no endpoint name, no verdict, no other episode and nobody's grade. The frames go to OpenAI, Anthropic and Google.
+
+**Frames.** One row for every 60th frame from frame 0 (2 seconds on the rig, which records 30 frames a second), and a last row with the last frame of each camera. A row shows the wrist camera and the two exterior cameras side by side, 640 by 360 pixels each, with the time printed on it. Three rows make one image, so a 90-second episode gives 16 images.
+
+**An answer that counts.** A JSON object with a step from 0 to 4, a note of one sentence, and the time printed on the last row. The time is the check that the model received the images: a model that did not get them cannot name it. A request is repeated, at most twice, only if it gave no answer that counts. It is never repeated because of the step or the note of an answer. An episode without an answer that counts has no grade from that model, and we report how many there are.
+
+**Script.** `agent_grading.py` (sha256 `56fae19a224a789779837b119c7c4cf9a0ccb805e9e06e4d4225f170472d335b`) holds the request text, the frame rule, the model names and the rule above.
+
+**Trial before this entry.** The script was tried on 5 episodes of our run of 7 December on this rig. They have other tasks, and the target object and receptacle of those tasks were filled in.
+
+- In the first trial the images did not reach two of the three tools. One model then answered step 0 for all five episodes, in the required form. The check on the printed time was added because of that.
+- In the second trial all four models gave an answer that counts for all 5 episodes at the first request.
+- Between the trials we changed how the images are passed to the tools and added the check. We did not change the rubric text, the frame rule or the models, and nothing was changed to bring the models' grades closer to anyone's.
+
+**Order and blinding.**
+
+- The preparer runs the models on a machine that holds the grader's folder. That machine holds the assignment, but neither the key nor the inventory, so nothing on it links a coded folder to an episode, an arm or a verdict.
+- The script prints counts and the SHA-256 of each model's score sheet. We publish these hashes in a commit before the key is opened.
+- The human grader sees no grade and no note of a model before both human gradings are committed.
+- When the 18 fresh-coded episodes of the second grading are issued, each model grades them once in the same way. This gives each model's agreement with itself.
+
+**What we will report**, for each model and labelled as not registered:
+
+- the number of episodes with a grade;
+- against the human grader's first grades, over the episodes that both graded: the share of equal grades, Cohen's kappa with quadratic weights, and the table of grades against grades;
+- the same between the model's two gradings of the 18 episodes, beside the same for the human grader's two gradings;
+- how often a grade of 4 and the platform's verdict of success go together, for the human grader and for each model;
+- the step-score comparisons of section 5 computed again with the model's grades in place of the human grader's, beside the registered results. These are descriptions. No hypothesis of section 2 is tested with them.
+
+The script for these numbers is added, with its hash, before the key is opened.
+
+**Limits.**
+
+- A model sees frames 2 seconds apart and the human grader sees the videos. A difference between them mixes what was seen with how it was judged.
+- Each model runs in its vendor's own tool, which adds instructions of its own. The three tools differ.
+- A model's answer can differ from run to run. We run each model once.
+- The model names are those served on the day of the run. A vendor can change or withdraw a model, the preview model above all.
+- Five trial episodes cannot show how well the models grade.
