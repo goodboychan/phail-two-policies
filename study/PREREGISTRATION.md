@@ -492,6 +492,21 @@ Which arm a name stands for is not public before grading, so this table says not
 - **The grader's folder.** 90 coded folders, each with the three videos (270 videos), and a blank score sheet of 90 rows, 30 per task. The blank score sheet has sha256 `1ee7efef0f41630d535a289d12470093c558e7e81e9ba1c3535816577b9ea4b8`.
 - **What has been shown.** The scripts printed only the lines above. No verdict and no table by arm has been displayed. The assignment and the private plan files have not been opened since the filing. The grader has been given the grader's folder and nothing from the private folder.
 
+### Round 1, step grading by language models, 22 December 2026
+
+This is the addition of the Deviations entry of 22 December 2026. It is not a registered step.
+
+- **Script and input.** `agent_grading.py` with sha256 `56fae19a224a789779837b119c7c4cf9a0ccb805e9e06e4d4225f170472d335b`, as published with the Deviations entry, on the grader's folder of the first grading and its blank score sheet (sha256 `1ee7efef0f41630d535a289d12470093c558e7e81e9ba1c3535816577b9ea4b8`).
+- **Frames.** Made from 2026-12-22T00:59:02Z to 2026-12-22T01:02:26Z: 755 images for the 90 coded folders.
+- **Requests.** All four models ran at the same time, from 2026-12-22T01:02:26Z. Each asked the 90 episodes once. Every request gave an answer that counts at the first try, so no request was repeated and no episode is without a grade.
+- **Score sheets.** Each has the 90 rows of the blank score sheet, in its order, with a step in every row.
+  - `gpt-6.2-sol`, ended 01:06:00Z: sha256 `8316f39f6eed549b62d55db36b3f485c22b8cfecf7ccf9785d28fcbb49f1bf47`
+  - `claude-sonnet-5-5`, ended 01:06:36Z: sha256 `5b8e15c0a2c81b12b8689e58d2bfb30f94601de6385496e9a28f68b36517fbba`
+  - `gemini-4-neon`, ended 01:08:44Z: sha256 `9af4a3dd5889f4e62001d9f18e83fa56693af720dc561f271f7dfadb5e4040ce`
+  - `gemini-robotics-er-2-preview`, ended 01:05:49Z: sha256 `05e16b4ffa004be69f228b98c7788dc064291f6d4bec399dc367d5f695a28ab4`
+- **Models that answered.** The Gemini API named `gemini-4-neon` and `gemini-robotics-er-2-preview` as the model version of every answer, and Claude Code named `claude-sonnet-5-5` as the only model of every run. Codex CLI was called with `gpt-6.2-sol`; our log holds no model name from its answers.
+- **What has been shown.** The script printed the counts and hashes above. The preparer checked the logs by counts (requests, images, exit codes, tokens, the number of different steps a model used, notes that match words for missing images), and read part of one sentence of one note, which matched those words, to see that it did not report missing images. No grade and no note of a model has been shown to the human grader, who had committed no grade when the models ran.
+
 ## Deviations
 
 ### 22 December 2026, before filing: a plan that the platform ends after a failed start
