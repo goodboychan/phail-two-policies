@@ -551,6 +551,39 @@ This belongs to the addition of the Deviations entry of 22 December 2026. It is 
 - **A choice made before any grade was read.** The step-score comparisons with a model's grades are computed for the pairs for which the registered analysis prints a step score: mix against droid and polaris against droid always, mix against polaris only if the registered test of H1 rejects. They are computed by the registered `compare` on a table that holds the model's grades in place of the human grader's.
 - **How it was written and checked.** The preparer wrote it without having read a grade or a note of a model or of the human grader, or a verdict. It has been run only on made-up data (its `selftest`). An outside model (`gpt-6.3-astra` through Codex CLI) reviewed it twice, with the registered script and the Deviations entry and nothing else. The first review found that the tables of the two repeat gradings were not printed and that the table was not checked against the frozen table of outcomes. Both were fixed, and the second review found no defect.
 
+### The three new simulator runs, 22 to 24 December 2026
+
+This belongs to the addition of the Deviations entry of 22 December 2026 about the simulator. It is not a registered step, and its numbers are not registered results.
+
+- **Queue.** `study/sim3_q.sh` (sha256 `5bab728fe9531735ca8b123a68dd3d5f61ff385cf568980682d5fe33389fdd49`, unchanged) was started once, at 2026-12-22T11:34:49Z, after the Deviations entry was published (commit `5adf14b548a800ce150198b5d19a00f7503cd634`). It ended by itself at 2026-12-24T02:40:47Z. It was not started again, its stop file was not used, and it wrote nothing to its error file. No try was stopped or started by hand.
+- **Tries.** The first try of each arm counts, so no second try was made.
+
+  | Arm | Run | Started | Ended | Minutes | Episode records | With a success mark |
+  |---|---|---|---|---|---|---|
+  | `droid` | `rl-sim3-droid` | 2026-12-22T11:34:49Z | 2026-12-23T00:38:15Z | 783 | 240 | 240 |
+  | `polaris` | `rl-sim3-polaris` | 2026-12-23T00:38:15Z | 2026-12-23T13:50:30Z | 792 | 240 | 240 |
+  | `mix` | `rl-sim3-mix` | 2026-12-23T13:50:30Z | 2026-12-24T02:40:47Z | 770 | 240 | 240 |
+
+- **The queue's log.** `study/sim3/queue_log.txt`, 8 lines, sha256 `b463d1347583de0f5885c674452d9aab533e820a88abfba9ae74af1f6f826353`. It names the image digest that each try used; they are the registered digests of section 1.
+- **Analysis.** `study/sim_compare.py` (sha256 `825ddc7155232f2ebe201d0bee7cb2b4f7860de4e40879fbb00c0868de64b16d`, unchanged) ran once on the machine of the runs, at 2026-12-24T02:56:04Z, on the queue's log and the episode records. It refused nothing. Its report is `study/sim3/report.txt`, 64 lines, sha256 `1f31296a0e15795cffdc543c940c8d22a6bb4babf775419af62ac323b2fb7f6f`.
+- **Totals.** Successes of 240: `droid` 45 (18.8%), `polaris` 62 (25.8%), `mix` 75 (31.2%).
+- **Tests over the 40 tasks** (exact two-sided sign test over the unequal tasks, as declared).
+
+  | Pair | Ahead | Behind | Equal | p | Share of the unequal tasks won [exact 95%] | Difference of the totals | Mean per task, of 6 [bootstrap 95%] |
+  |---|---|---|---|---|---|---|---|
+  | Hs1, `mix` against `droid` | 18 | 2 | 20 | 0.0004 | 0.9000 [0.6830, 0.9877] | +30 | +0.75 [+0.42, +1.10] |
+  | Hs2, `mix` against `polaris` | 13 | 5 | 22 | 0.0963 | 0.7222 [0.4652, 0.9031] | +13 | +0.33 [-0.07, +0.72] |
+  | Ss1, `polaris` against `droid` | 13 | 9 | 18 | 0.5235 | 0.5909 [0.3635, 0.7929] | +17 | +0.42 [-0.03, +0.93] |
+
+  Hs1 is rejected at 0.05, with `mix` ahead. Hs2 was therefore tested, and it is not rejected at 0.05. Ss1 is secondary and without correction.
+- **Order.** The order of the totals is `droid` < `polaris` < `mix`. This is the order of section 1.
+- **SpoonInMugTask.** Successes of 6: `droid` 3, `polaris` 2, `mix` 3.
+- **By task.** The successes of each arm on each of the 40 tasks are in the report.
+- **A second count.** The preparer counted the success marks of the 720 episode records once more, with a few lines that do not use the analysis script. The totals (45, 62, 75) and the SpoonInMugTask numbers (3, 2, 3) are the same.
+- **The episode records.** They stay on the machine of the runs. For each run, the `sha256sum` lines of its 240 `static.json` files, sorted by path, have this sha256: `droid` `c8289c6aa1f9535930d99c168a46a1283d23bef9a0bdc69c311ee362e281b0a2`, `polaris` `d899982867222c6cd951e1b5da15213ea22eada084e34137d0ade4274f2abb3c`, `mix` `e78aaeda16e9d133e50b378687f573ee62c6e811b3aac9aab870a981420d3460`.
+- **How to read it.** The limits of the Deviations entry hold: one run per arm, and a test that counts tasks. The rejection of Hs1 says that these two runs differ in more tasks one way than the other. Runs of the same arm in section 1 differ by up to 13 successes of 240, which is the size of the difference of the totals of `mix` and `polaris` here.
+- **What has been shown.** These simulator numbers are not blind to the arm, and the human grader has seen them before the second grading. The coded folders of the second grading name no arm. For the real arm nothing has changed: the keys have not been opened, no verdict and no table by arm has been displayed, and the assignment and the private plan files have not been opened since the filing. The parts "Beside the real arm" of the Deviations entry are made after the key is opened.
+
 ## Deviations
 
 ### 22 December 2026, before filing: a plan that the platform ends after a failed start

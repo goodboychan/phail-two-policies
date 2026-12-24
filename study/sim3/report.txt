@@ -1,0 +1,64 @@
+THE THREE CHECKPOINTS IN THE SIMULATOR, ONE NEW RUN EACH (not registered; Deviations)
+  droid    run rl-sim3-droid: 45/240 (18.8%)
+  polaris  run rl-sim3-polaris: 62/240 (25.8%)
+  mix      run rl-sim3-mix: 75/240 (31.2%)
+
+fixed sequence over tasks (mix vs polaris is tested only if mix vs droid is rejected)
+  Hs1 mix vs droid: tasks 40, mix ahead in 18, behind in 2, equal in 20, exact p 0.0004
+    share of the unequal tasks won by mix 0.9000 [0.6830, 0.9877] (exact)
+    difference of the totals +30 of 240 episodes, mean per task +0.75 of 6 [+0.42, +1.10] (bootstrap over tasks, descriptive)
+  Hs1 REJECTED, mix ahead at 0.05
+  Hs2 mix vs polaris: tasks 40, mix ahead in 13, behind in 5, equal in 22, exact p 0.0963
+    share of the unequal tasks won by mix 0.7222 [0.4652, 0.9031] (exact)
+    difference of the totals +13 of 240 episodes, mean per task +0.33 of 6 [-0.07, +0.72] (bootstrap over tasks, descriptive)
+  Hs2 not rejected at 0.05
+
+secondary, without correction
+  Ss1 polaris vs droid: tasks 40, polaris ahead in 13, behind in 9, equal in 18, exact p 0.5235
+    share of the unequal tasks won by polaris 0.5909 [0.3635, 0.7929] (exact)
+    difference of the totals +17 of 240 episodes, mean per task +0.42 of 6 [-0.03, +0.93] (bootstrap over tasks, descriptive)
+
+order of the totals: droid < polaris < mix; this is the order of section 1
+SpoonInMugTask, successes of 6: droid 3, polaris 2, mix 3
+
+successes of 6 by task (droid, polaris, mix)
+  AppleAndYogurtInBowlTask           1 2 2
+  BagelsOnPlateTask                  0 0 0
+  BananaThenRubiksCubeTask           2 2 4
+  BlockStackingOrderAgnosticTask     1 0 3
+  BowlInBinTask                      3 5 3
+  CleanUpToysTask                    0 0 0
+  ClearOrganicObjectsTask            0 0 0
+  ClutterPlasticTask                 5 3 6
+  CookingClearPlateTask              6 5 6
+  DishesInBinTask                    0 1 3
+  FoodPacking1BoxesTask              0 1 1
+  FoodPacking3CansTask               1 1 1
+  FruitsOnionTask                    2 5 3
+  FruitsOnionToPlateTask             3 4 6
+  HammersInLeftBinTask               0 0 0
+  JugsOnShelfTask                    0 0 0
+  MoveBananaToBagelPlateTask         0 0 0
+  PhoneOrRemoteInBinTask             0 6 4
+  PickGlassesTask                    3 5 4
+  PickUpGreenObjectTask              0 0 0
+  PinkSpoonInPotTask                 1 0 1
+  PlasticBottlesInSquarePailTask     2 0 2
+  PutTwoMugsOnShelfTask              0 0 0
+  RecycleCartonTask                  1 1 2
+  RecycleCartonsOnBoxTask            0 0 0
+  ReorientJugTask                    1 0 0
+  RubiksCubeAndBananaTask            4 3 6
+  RubiksCubeInFrontOfBowlTask        0 0 1
+  RubiksCubeLeftOfBowlTask           0 2 2
+  RubiksCubeThenBananaTask           0 2 2
+  SauceBottlesCrateTask              3 5 5
+  SmallPumpkinInBinTask              0 0 0
+  SmartphoneInBinTask                0 0 0
+  SpoonInMugTask                     3 2 3
+  SpoonsInPotTask                    0 0 0
+  TakeSpatulaOffShelfTask            0 0 0
+  ThrowAwaySnacksTask                0 0 0
+  ToyInBinTask                       1 5 2
+  YellowAndWhiteObjectsInBinTask     1 0 0
+  YogurtInBowlTask                   1 2 3
