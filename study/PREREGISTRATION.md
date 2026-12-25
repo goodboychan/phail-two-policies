@@ -709,3 +709,185 @@ We compute no measure of agreement between the simulator and the real arm, and m
 - The six episodes of a task in a run use six clones of one scene, stepped together in one process, so they may not be six independent tries. This is why the test counts tasks and not episodes. A rejection is about these 40 tasks in this setup.
 - The 40 simulator tasks are not the three tasks of the real arm. Only SpoonInMugTask has a counterpart among them. Whether the two orders agree is a single observation, and it does not show that the simulator predicts the real arm, or that it does not.
 - The runs are made after the real-arm run, by people who know the earlier simulator results. Declaring the runs, the rule for a run that counts and the tests here, before the first run starts, is the protection we have.
+
+### 25 December 2026, before the second grading and before the key is opened: the day of the key, open choices fixed, and descriptions added
+
+This entry has three parts. Part A fixes when and in what order the key is opened; section 4 names no day. Part B fixes choices that sections 2 and 7 leave open. Part C adds descriptions that are not registered. B1 narrows the second-round rule of section 7 and is a deviation. Nothing else that is registered changes: no outcome, no test, no other procedure, and no claim of section 2.
+
+**State when this entry was written.**
+
+- The real-arm run has finished and the manifest is frozen. The first grading is committed. The second grading is not done.
+- The key has not been opened. The preparer has displayed no verdict and no table by arm, and has not opened the assignment or the private plan files since the filing.
+- The score sheets of the four models are sealed. Nobody has read a grade of a model. On 22 December the preparer read part of one sentence of one model's note, to see that it did not report missing images (Filing record); no other note of a model has been read. The preparer has not read the grades or the notes of the human grader.
+- The author has graded all 90 coded episodes once and so has seen what happened in each, without its arm. We know the simulator results of section 1 and of 22 to 24 December (45, 62 and 75 of 240).
+- Since the run, the author has seen no verdict of the platform for a study episode. This is the author's statement of 25 December.
+- On 25 December an AI review of the public repository, without access to the private folders, proposed additions. This entry takes up some of them.
+
+**Part A. The key.**
+
+Section 4 says: "Only then is the key opened and the episode table filled in." It names no day.
+
+1. The second grading is done on or after 29 December 2026 and committed, as registered.
+2. The key is not opened before 5 January 2027, 00:00 UTC.
+3. Nothing is added to Deviations between 3 January 2027, 00:00 UTC and the opening of the key, except the record of a fault. An analysis that is first described after the key is opened is reported as made with the results known.
+4. Before the key is opened, in this order:
+   - (a) the second grading, committed;
+   - (b) the guess and the cause of part C (C4, C5), with the SHA-256 of their sheet committed;
+   - (c) the recording lengths of part C (C3), with the SHA-256 of their file committed;
+   - (d) a snapshot of this repository by a third party, with its address and time in the Filing record;
+   - (e) a rehearsal: `additions_after_key.py selftest --keep DIR` builds a made-up study of the real shape (90 episodes, 18 re-graded, a made-up assignment, model sheets) in a folder of its own through `blind_coding.py` (`manifest`, `code`, `regrade`, `merge`) and runs `prereg_analysis.py analyse`, `agent_agreement.py` and the script of part C on it, one after the other. The Filing record says whether it ran through.
+5. After the key is opened: `merge` and `analyse` run with the registered hashes. The output of `analyse` is committed by itself, with its SHA-256, before any other script reads the table. Then `agent_agreement.py` runs, then the script of part C, and each output is committed. The script of part C stops unless the guess sheet and the file of recording lengths have the SHA-256 values of 4 (b) and 4 (c), and unless the models are the four of the entry of 22 December, each in its group and with the score sheets whose SHA-256 the Filing record gives. With the outputs we publish the guess sheet and its journal, the file of recording lengths, the station of every episode as the script read it, and the models' score sheets.
+6. If a registered script stops on the real inputs, we use no line that it printed. The check that failed and the reason go into Deviations before anything is changed, and an outside model reviews the change. A change to how an input is read leaves the analysis as registered only if the changed script takes the same outcomes, grades and assignment from the inputs that the registration describes; the entry says what is read differently, and the outside model checks this. A change to a test or a statistic is reported as not as registered. The unchanged script and what it printed are kept.
+7. Until the key is opened, the author opens no page, replay or mail of the platform that shows a verdict of a study episode. If it happens, the Filing record says what was seen and when.
+
+**Part B. Choices that sections 2 and 7 leave open.**
+
+B1. The second round. Section 7 says: "A second round runs only if the platform grants the credits, and only under these rules". It gives no day and does not say what "grants" covers. We fix:
+
+- **When a second round is possible.** Only in the cases in which the table of section 7 gives one. This entry adds no case.
+- **The request.** In each such case, in either branch, we ask the platform once, after the output of the registered analysis is committed. The mail gives the round-1 results as the analysis prints them. Its date and what it shared go into the Filing record.
+- **The decision.** The second round is filed if the platform grants credits after that request and, on 15 February 2027, our account can reserve the platform's quote for the round-2 plan, using only the credits specified below. Without a grant after the request there is no second round, whatever the account holds, and we say so. Nothing else decides: not the size or the direction of a round-1 estimate, and not a sensitivity result.
+- **Which credits pay.** Only credits that the platform granted for this study: those of the grant after the request and, with them, what is left of the platform's grant of 320 credits of December 2026. We count the charge of round 1, 253.5 credits, against that grant, so 66.5 credits of it are left. The 6.60 credits that the account held before that grant are not used for a second round, and we buy none.
+- **What this changes.** Section 7 names no day and no request. The day, the single request and the need for a grant after it narrow section 7. They cannot give a second round where section 7 gives none.
+- **A limit.** The platform decides about the grant with the round-1 results in hand, because the request shows them. Whether a second round exists can therefore depend on those results through the platform's decision. We say this wherever a second round is reported.
+
+B2. Step score in a second round. Section 7 says: "A second round has a step score only if that extension includes it." It will not. After the key is opened the author knows which arm made each episode of round 1 and could recognise an arm in round 2, so a step score graded by the author would not be blind in the way round 1 is. A second round has the primary outcome only.
+
+B3. The conditional logistic model. Section 2 names three fits: "without slot position, with one slot effect for all tasks, and with a slot effect for each task." All three are in the output. The fit without slot position is the one we cite when we cite one.
+
+B4. The model graders. `gemini-robotics-er-2-preview` stays reported apart, as declared on 22 December. The step-score lines that `agent_agreement.py` prints for a model are read by the rule of C6 and in no other way.
+
+**Part C. Descriptions that are added.** They are not registered. Every number by arm is computed after the key is opened, by `study/additions_after_key.py` (sha256 `77294b8a1a462a84cfc37e383b4ae96c6965bb7dc032fbd92357ed187ab64c9a`), which is published with this entry and has run on made-up data only. None of them is a test of section 2, and none decides about a second round.
+
+C1. The two stations. The Filing record says: "Block 7 of `put-spoon-in-mug` has two episodes with one value and one episode with the other." The script reads the value of `workspace_bounds` of every counted attempt from the download. It stops unless that block is the only one with two values, and unless every episode lies in the folder of the download that the Filing record gives its place in the plan order of its task, with the value that the Filing record gives that folder (for this task: folders 7 and 8 with one value, folder 9 with the other). The report prints the station of every episode of this task.
+
+- For each pair of arms that the registered analysis tests (`mix` against `droid`; `polaris` against `droid`; `mix` against `polaris` only if H1 is rejected), the 29 pairs that are left without that block: how many pairs have both successes, only the first, only the second, and neither, and the mean paired difference. No p-value and no interval.
+- If H2 is not tested, `mix` against `polaris` gets only the number of pairs and the mean paired difference.
+- The successes on `put-spoon-in-mug` by value of `workspace_bounds`: all arms together (of 20 and of 10 episodes), and by arm.
+- `sponge-in-bowl` ran on one station and `marker-in-mug` on the other, so for these two a task and its station cannot be told apart. We state this as a limit.
+
+C2. The platform's words. By arm and task, the number of counted attempts with each verdict word (`Success`, `Fail`, `Ran out of time`, `Safety`). For the attempts with `Ran out of time`, the first grades of the human grader, by arm. The operator's notes as the inventory holds them, word for word, by arm. We do not sort the notes into kinds.
+
+C3. The length of the recording. E2 is not reported. Section 2 says: "E2 is reported only if a rule that reads a time for every success from the download is added to Deviations before the manifest is frozen, because the time is a column of the frozen table of outcomes." No such rule was added before the manifest was frozen.
+
+- What is added is another measurement. For each coded folder of the first grading we take the number of frames of each of its three videos. The recording length is the number of frames of the wrist video divided by 30; section 4 says of our earlier downloads from this rig that "an episode that ran to the 90 s limit holds 2,700 frames".
+- The preparer computes it before the key is opened, from the coded folders alone, with `study/additions_blind.py` (sha256 `a0a1f1c8ebc04d2f5bc76aa9d02f0ce2c2a549f1ec62602f82029391630ccc62`). The number of frames is the number of samples of the video track, read from the sample table of the coded copy. The script prints the number of folders and the SHA-256 of its file, and nothing else. That hash goes into the Filing record before the key is opened.
+- After the key is opened, by arm: the number of episodes with the verdict `Success`, and the median, the shortest and the longest recording among them; the same for the other episodes.
+- This is the length of a recording. It is not the time to success: a recording can go on after the task is done, until the operator stops it. We make no test with it and draw no survival curve.
+
+C4. Can the grader tell the arms apart? Section 2 lists "a judge who can tell the arms apart" among the limits.
+
+- After the second grading is committed and before the key is opened, the grader watches the 90 coded episodes of the first grading once more, in the order of the score sheet, and records for each: a guess of the arm (`droid`, `polaris` or `mix`; one must be given), how sure (1, 2 or 3), and what the guess rests on (motion, outcome, both, neither). A guess cannot be changed once it is saved.
+- The viewer is `study/guess_server.py` (sha256 `7ee4c946eed7d1370ee19a12d59865618e0bdca3c73bc67517f20b346c88204b`). It shows the same coded folder as the first grading and writes a sheet of its own. It shows the words of this entry, each with a short Korean gloss that is in the script. The SHA-256 of the filled sheet is committed before the key is opened.
+- After the key is opened: the table of guesses against arms, and the number of right guesses of 90. The reference is our own assignment: the arms of each block exchanged in every way that it could have been drawn, each way equally likely, with the guesses and the grades held as they are. The script computes the exact distribution of the number of right guesses under it, and the share of it at or above the number seen. This share is a reference, not a test of section 2.
+- The same for the episodes that the grader graded 4 and for those graded below 4, and the table of guesses against the platform's verdict. The number of right guesses by sureness and by what the guess rests on, without a reference.
+- How to read it. The grader built the three images, knows the simulator order and has seen what happened in every episode. A guess can follow the outcome. If the arms differ in success, right guesses can rise above one in three without any cue from the motion. The exchange holds the guesses and the grades fixed, and both can depend on the arm; the two parts by grade do not isolate what the motion gives away either. A number above chance therefore does not show by itself that the motion gives the arm away, and a number at chance does not show that the platform's operator or labeller could not tell.
+
+C5. Why an episode failed. In the same sitting, for every episode whose first grade is below 4, the grader records one cause: the first of this list that applies. The viewer asks for it only after the guess of that episode is saved, and does not say before whether the episode was graded below 4. The cause column and the viewer's journal show which episodes were graded below 4; the preparer does not open them, or the address at which the viewer gives its state, before the key is opened. Only one viewer can write to a sheet at a time.
+
+1. Another object: the gripper grasped or carried an object that is not the target.
+2. Missed the receptacle: the target was released or dropped at or above the receptacle and did not end in it.
+3. Dropped on the way: the target was held and left the gripper away from the receptacle.
+4. Held at the end: the target was still in the gripper when the recording ended.
+5. No grasp: the gripper touched the target and never held it.
+6. No touch: the gripper never touched the target.
+7. Cannot tell.
+
+After the key is opened we report the number of episodes with each cause, by arm. No test.
+
+Frames in the paper. For each arm, one episode judged a success and one not, drawn by the script with the seed of section 5, are the episodes whose frames or clips we show, under the rule of section 8. A frame or clip that we choose by hand is captioned as chosen by hand.
+
+C6. The model graders, by arm. A model and the human grader did not see the same thing. The human grader saw the videos, with the rubric in Korean and two answers from the preparer (Filing record). A model saw still frames 2 seconds apart with the English text of section 4, inside its vendor's tool, which adds instructions of its own (entry of 22 December). The human grader is one grader and not the truth. This holds for every number that sets a model beside the human grader.
+
+- **Unchanged under a model.** For a model and a pair of arms for which the registered analysis prints a step score, the step-score result is "unchanged under the model" if two things hold. The exact sign-flip test on the model's grades gives the same decision at 0.05 as on the human grader's grades. The mean paired difference of the steps has the same sign (a difference of zero is its own sign). This says that the decision and the sign are the same, and nothing more: not that the size of the difference is the same, and not that a model could stand in for the human grader. It is not a test of section 2. `agent_agreement.py` prints up to 12 such p-values, four models times three pairs.
+- **Difference from the human grader, by arm.** For each model and each arm: the mean of the model's grade minus the human grader's first grade, and the number of episodes in which the two differ. For each model, the largest difference between two arms of that mean, with the share of 10,000 random exchanges of the arms within blocks (the seed of section 5) that give a difference at least as large. The share is an estimate from those 10,000 exchanges, not an exact value. It is about the means of the signed differences only: a model that is one step above the human grader in half of the episodes of one arm, one step below in the other half, and equal everywhere else gives a share of 1. A large share therefore does not show that a model treats the arms alike.
+
+C7. The simulated copies of the real cell. These are board results that we had seen before this entry.
+
+- Beside its standard tasks, the competition's board ran 55 tasks in simulated copies of the real cell, in each of two simulators. Up to the `mix` image our server served these tasks through the code path of the real arm.
+- RoboLab part, successes of 55. PolaRiS checkpoint: 29 and 30 (image v36b, two runs) and 28 (the `polaris` image). The mix: 34 and 29 (the `mix` image, two runs). The means are 29.0 and 31.5, a difference of 2.5 of 55. With three runs and two, this does not separate the two.
+- MolmoSpaces part, successes of 55. PolaRiS checkpoint: 28 and 31 (v36b) and 35 (the `polaris` image). The mix: 32 and 35.
+- The stock checkpoint ran there only with earlier serving code (25 and 23 of 55, image v35n, one run of each part), so it cannot be set beside these.
+- Our later entries serve the mix with other code for these scenes. Their results (RoboLab part: 28 to 36 of 55 in eight runs) are not set beside the real arm either.
+- After the key is opened we set these numbers beside the real arm for `mix` and `polaris` as they stand. We compute nothing from them.
+
+C8. How many simulator references there are. Four will stand beside the real arm: the order of section 1 (S4, as registered), the three runs of 22 to 24 December, the board results of C7, and the runs of the entry of this date "the three images on 40 other simulator tasks, five runs each in a drawn order". With four references, that one of them agrees with the real arm is weak. We compute no measure of agreement and make no test of it.
+
+**What a reader should count.** Outside the registered analysis these additions print by-arm tail shares of a reference distribution: up to 12 exact p-values from `agent_agreement.py`, 3 exact shares from C4 and 4 estimated shares from C6. The paper states this count beside the two confirmatory tests.
+
+**What the hashes cannot show.** That a draw was the first one, that nobody looked early, and that the published scripts are the ones that ran. The entry gives the order of the steps and the files; the rest rests on our word.
+
+**Review.** The scripts and this text were reviewed four times on 25 December 2026 by a model of another vendor (OpenAI `gpt-6.3-astra`, through Codex CLI): three reviews, then a fourth of the changes. What it required was changed. After the fourth review the reader of the queue's log in `sim4_compare.py` was made stricter in the two ways that it recommended, and two sentences of the entry on the key (the author's statement in the state paragraph and the credits in B1) were reworded as it proposed. These last changes were not reviewed again.
+
+### 25 December 2026, before the key is opened and before any of these runs is started: the three images on 40 other simulator tasks, five runs each in a drawn order (an addition)
+
+This entry adds a measurement that is not registered. It changes no registered outcome, test or procedure, and no claim of section 2.
+
+**Why.** The entry of 22 December names two limits of its own runs. The first: "One run per arm, so an arm and its run cannot be told apart". The second is in section 1: the weight 0.25 "was chosen during the competition on the run that scored 87", a run on the same 40 tasks on which the arms were compared afterwards. These runs answer both: several runs of each arm in an order drawn at random, on 40 tasks that had no part in the choice of the weight.
+
+**State when this entry was written.** The real-arm run has finished and the manifest is frozen. The first grading is committed and the second is not yet done. The key has not been opened. The preparer has displayed no verdict and no table by arm, and has not opened the assignment or the private plan files since the filing; what the author has seen since the run is stated in the entry of this date on the key. We know the simulator results of section 1 and of 22 to 24 December.
+
+**The tasks.** RoboLab has 120 tasks. During the competition we split them into three lists of 40 that share no task: the 40 tasks of the competition's first board, the 40 tasks of section 1, and 40 others. These runs use the 40 others. Their names are in `study/sim4_tasks.json` (sha256 `c760e3db7b892e4486104dc497d289ac60660ba89df39a98c11b57eac4c65298`, a copy of our file of 22 November).
+
+What we know about these 40 tasks:
+
+- **Before the weight was chosen.** Two runs of all 40 tasks, on 22 and 23 November, with earlier serving code: the stock checkpoint, 72 of 240, and a fine-tuned checkpoint that is not part of this study, 63 of 240 (WRITEUP, section 5.3). Other runs of ours between 1 and 15 November hold single episodes of some of these tasks. All of this was before 26 November, the day we first had the PolaRiS checkpoint. The weight was then chosen on runs on the 40 tasks of section 1; no run on these 40 tasks was part of that choice.
+- **The competition's board.** The final board ran 50 RoboLab tasks, and 15 of them are among these 40: `BananaOnPlateTask`, `BowlStackingLeftOnRightTask`, `CubesAndBlocksInBinTask`, `FoodPacking2BoxesTask`, `FoodPacking2CansTask`, `FruitsGreenLimesOnPlateTask`, `FruitsMovingOrangeOrLimeTask`, `FruitsOnPlate3Task`, `GrabAFruitTask`, `MarkerInMugTask`, `MouseOnKeyboardTask`, `OneBottleInSquarePailTask`, `RubiksCubeTask`, `StackYellowOnRedTask` and `UtensilsInMugTask`. The board scored our entries on them, the `polaris` and the `mix` image among them, one episode a task, and we saw those scores by task. The board never scored a mix of ours with another weight: every image that we submitted after the `polaris` image holds the mix of section 1.
+- **After the competition.** Between 15 and 18 December, for another study of ours that is not published, the image of our final entry ran each of the 120 RoboLab tasks three times, with three clones of the scene. It serves the mixed checkpoint of this study with later serving code (section 1: "v37g, our final competition entry"). On these 40 tasks it had 44 successes of 120, and we saw them by task. Other runs of that study on some of these tasks replaced the policy by a programmed controller on part or all of the tasks.
+- **So:** the mix has run on all 40 tasks, three episodes each, with other serving code than the `mix` image. The PolaRiS checkpoint has run on 15 of them, on the board, one episode each, and on the other 25 not at all. The stock checkpoint has run on all 40 with earlier serving code only. No run on these tasks set two of the three images of this study side by side under the same conditions, except the board on its 15 tasks.
+
+**Runs.** Fifteen runs on the machine that made the runs of section 1: five of each arm.
+
+- Image: the registered digest of the arm (section 1). The queue script checks the digest before it starts a run.
+- Size: the 40 tasks with 6 episodes each, 240 episodes a run.
+- Order: one order of the 15 runs, drawn once by the preparer on 25 December 2026 at 11:36 UTC with the operating system's random numbers, every order equally likely. It is `study/sim4_order.txt` (sha256 `f6417bd812e70aec80ca75f5f5537825073243b12378f8731e166f82e41016e1`), published with this entry: `droid` at places 1, 4, 5, 6 and 8, `polaris` at 2, 3, 7, 11 and 12, `mix` at 9, 10, 13, 14 and 15. The first draw is the one that counts; we cannot prove that it was the first.
+- Launcher: `chain_refh.sh` (sha256 `9d7df492fb27c6f9984075b6caf9ed95c8cafb80ca871a2f5f344e823bfe852c`), our file of 22 November that made the two runs of November on these tasks. It differs from `chain_refn.sh`, the launcher of the entry of 22 December, in the two lines that name the task list, and in nothing else. The entry script of its proxy and the check `rl_done.py` are the files of 22 December, with the hashes given there. The client is positronic 0.4.4.
+- Queue: `study/sim4_q.sh` (sha256 `f7aebafef089f276c406737a4054ad2dfd789774061ac690695393dc15c04729`), published with this entry. It checks these hashes, the order file and the image digest, and starts the runs one after another in the drawn order. Only one queue can run at a time.
+- Seeds: there are none to set, as on 22 December.
+
+**A run that counts.** The rule of 22 December holds for each of the 15 places in the order. A place gets at most two tries, and the queue script decides by the same two checks alone: `rl_done.py` passes, and the six client folders hold 240 episode records, all with a success mark. A second try is made right after a failed first try, in the same place, in full and under a new name. Every try has a time limit of 17 hours. We do not stop a try by hand, and only the queue script starts one. The queue's log is the record. If both tries of a place fail, that place has no run. No try is made because of a score.
+
+**What we read while the queue runs.** The queue's log and the number of episode records. We read no success mark and make no count of successes before the queue has ended. The launcher writes each client's score into the output file of its try, and the clients write their episodes into their own logs; we do not open these files before the queue has ended.
+
+**Analysis.** `study/sim4_compare.py` (sha256 `8a7e2c412d64bd52e7f4c916fdce654da67bf215602a19c62ede1f212e6e92d2`), published with this entry. It prints nothing before the queue has ended, and it makes the checks of `sim_compare.py` on the episode records. The unit is the run: its total is its number of successes of 240.
+
+- Hr1, `mix` against `droid`: the exact two-sided permutation test on the run totals, at 0.05. The statistic is the difference of the two arms' mean totals. The p-value is the share of all ways of dividing the runs of the two arms into two groups of the sizes seen whose difference is at least as large in absolute value.
+- Hr2, `mix` against `polaris`: the same test, made only if Hr1 is rejected. If it is not made, we report for this pair the totals of the runs and the difference of the means, and no p-value.
+- Sr1, `polaris` against `droid`: the same test, without correction.
+- If a place has no run, the test uses the runs that exist. The p-value is never below 2/252 = 0.0079 with five runs of each arm, 2/70 = 0.029 with four and four, 1/126 = 0.0079 with five and four, and 1/35 = 0.029 with four and three (with groups of different sizes the two directions are not mirror images). These are lower bounds: equal totals among the runs can raise the smallest p-value that is possible, up to 1 when all totals are equal. For each pair that is tested, the script prints the smallest p-value that its totals can give.
+- No test uses a run that was made before this entry.
+
+What the test assumes. The 15 places in time were given to the arms by a draw in which every order was equally likely, and nothing else about a place (the machine, the launcher, the time, a pause of the queue) depends on which arm the draw gave it. Take a pair of arms and the places of those two arms, with the places of the third arm as drawn. The null of the test is sharp: under every way of giving those places to the two arms, every run would have the total that it had, and the same places would have a run; this includes any effect of one run on a later one. Under this null, given the totals and the numbers of runs of the two arms, every division of the runs into two groups of those sizes is equally likely, and the test rejects with probability at most 0.05. The null is sufficient for this; that the two arms have equal mean totals is not. Something that acts on a whole run (the state of the machine, the time) is covered by the draw. Hr2 is tested only if Hr1 is rejected: the probability of rejecting any true null of the two is at most 0.05 over the whole sequence, which is not a statement given that Hr1 was rejected. A rejection is evidence against the sharp null for these 40 tasks in this setup. It gives neither the size of the difference on other tasks nor on the real arm.
+
+Power, from a simulation under assumptions we cannot check in advance (`study/sim4_power.py`, sha256 `f25edec0a4a66c4863b82e9e6dfb7ec0b49002012aedb44f702a08f7c945630f`, published with this entry). Five complete runs of each arm; run totals drawn independently as rounded normal numbers with the same standard deviation in both arms, around 60 successes in one arm and 60 plus the difference in the other; 1,500 simulated pairs of arms for each cell. Each number is the share of pairs in which the test of that one pair rejects. With a standard deviation of 6, a difference of 15 successes is rejected in 0.91 of them, one of 13 in 0.82 and one of 10 in 0.59. With a standard deviation of 7 these are 0.82, 0.67 and 0.48. A standard deviation and a difference do not fix the power by themselves; other distributions of the totals give other numbers. These are not probabilities for Hr2, which is tested only after Hr1 is rejected. The standard deviations of the runs of one arm in section 1 and on 22 to 24 December were 5.3, 2.4 and 6.5.
+
+Descriptions, without a test:
+
+- every run's total, in the order of the runs, and the mean and the standard deviation of each arm's totals;
+- for each task, each run's successes, and each arm's successes over its runs; for each pair of arms, the number of tasks on which the first arm has a higher share of successes, a lower share and the same share, without a p-value;
+- each arm's successes on the 25 tasks that the board did not run and on the 15 that it did;
+- each arm's successes on `MarkerInMugTask` and on `UtensilsInMugTask`.
+
+**Beside the real arm.** After the key is opened and the queue has ended, as descriptions:
+
+- the order of the three arms' mean totals beside the order of the pooled success rates on the real arm. S4 stays as registered, against the order of section 1; this is a further reference (see the entry of this date on the key, C8);
+- for each pair, the sign of the difference of the mean totals beside the sign of the mean paired difference on the real arm;
+- each arm's successes on `MarkerInMugTask` beside those on `marker-in-mug`. The entry of 22 December says of the 40 tasks of section 1 that only `SpoonInMugTask` has a counterpart on the real arm. This list holds a second task with the name of a real-arm task. We have not checked how far the two scenes are alike.
+
+We compute no measure of agreement between the simulator and the real arm, and make no test of it.
+
+**Order.** The runs are started after this entry is published. The entry is published before the key is opened, so the runs are declared without the real-arm result. Runs that end after the key is opened are made with it known. The rules above leave one thing to decide while they run: the stop file of the queue lets us pause it between two tries, for example when the machine is needed for other work. A pause is decided without a look at a result, and the log shows it. The Filing record gives the time of the first start, of the end of the queue and of the opening of the key, and the results when the queue has ended.
+
+**What is published.** The queue's log and the output of `sim4_compare.py`, which holds every run's successes by task. The episode records stay on our machine. Hashes do not show that the draw was the first one, that no file was opened early, or that the published scripts are the ones that ran.
+
+**Limits.**
+
+- The six episodes of a task in a run use six clones of one scene, as on 22 December. The run-level test does not need them to be independent.
+- The 40 tasks are fixed. They are not a sample of tasks, and a rejection is about these tasks.
+- The tasks are new to the choice of the weight, not to the mix: its checkpoint ran on all 40 in December, and we know that it had 44 successes of 120 there and the stock checkpoint 72 of 240 in November. The two numbers come from different serving code and different numbers of clones.
+- On 15 of the 40 tasks we knew board results of the `polaris` and `mix` images. The description by 25 and 15 tasks shows whether the two parts differ.
+- The draw put the five `mix` runs into the last seven places and four of the five `droid` runs into the first six. The test takes the draw into account. A drift of the machine over the days of the queue would still fall on the arms unevenly in this one order; the totals are printed in the order of the runs so that a reader can see one.
+- One machine and one simulator.
+- The runs are made after the real-arm run, by people who know the earlier simulator results. Declaring the tasks, the order, the rule for a run that counts and the tests before the first run starts is the protection we have.
+
+**Review.** The scripts and this text were reviewed four times on 25 December 2026 by a model of another vendor (OpenAI `gpt-6.3-astra`, through Codex CLI): three reviews, then a fourth of the changes. What it required was changed. After the fourth review the reader of the queue's log in `sim4_compare.py` was made stricter in the two ways that it recommended, and two sentences of the entry on the key (the author's statement in the state paragraph and the credits in B1) were reworded as it proposed. These last changes were not reviewed again.
